@@ -13,5 +13,5 @@
 
 ## 구성
 
-- `index.html` — 체험판 본체 (단일 파일, 외부 서버 없음)
-- `.nojekyll` — GitHub Pages의 Jekyll 처리 생략
+- `docs/index.html` — 체험판 본체 (단일 파일, 외부 서버 없음)
+- `docs/.nojekyll` — GitHub Pages의 Jekyll 처리 생략
