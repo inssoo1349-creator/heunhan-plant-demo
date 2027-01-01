@@ -2957,10 +2957,10 @@
 
   /* 쿠팡식 2줄 초슬림 필터 바 */
   .slimbar{ display:flex; flex-direction:column; gap:6px; padding:5px 0 9px; margin:0 -5px; }
-  .slim1{ display:flex; flex-wrap:wrap; align-items:center; gap:4px; }
+  .slim1{ display:flex; flex-wrap:wrap; align-items:center; gap:3px; }
   .slim2{ display:flex; align-items:center; justify-content:space-between; gap:6px; }
   .slim2 .sleft{ display:flex; align-items:center; gap:4px; min-width:0; }
-  .sbtn{ display:inline-flex; align-items:center; justify-content:center; gap:3px; height:36px; padding:0 7px; border-radius:10px; border:1.5px solid var(--sage); background:var(--surface); color:var(--fg-2); font-size:13px; font-weight:800; letter-spacing:-.4px; white-space:nowrap; word-break:keep-all; }
+  .sbtn{ display:inline-flex; align-items:center; justify-content:center; gap:3px; height:36px; padding:0 6px; border-radius:10px; border:1.5px solid var(--sage); background:var(--surface); color:var(--fg-2); font-size:13px; font-weight:800; letter-spacing:-.4px; white-space:nowrap; word-break:keep-all; }
   .sbtn .i{ width:11px; height:11px; stroke-width:2.6; flex:0 0 11px; }
   .sbtn:active{ filter:brightness(.97); }
   .sbtn.filt{ border-color:var(--brand); background:var(--brand-soft); color:var(--brand); }
@@ -9398,7 +9398,7 @@
         '<div class="searchrow">' +
           '<div class="search">' +
             '<svg class="i"><use href="#i-search"/></svg>' +
-            '<input id="q" type="search" autocomplete="off" enterkeyhint="search" value="' + esc(q) + '" placeholder="품종 · 무늬 · 동네 검색 (예: 에피스시아, 부산)">' +
+            '<input id="q" type="search" autocomplete="off" enterkeyhint="search" value="' + esc(q) + '" placeholder="품종·동네 검색 (예: 에피스시아)">' +
           '</div>' +
           (state.searchOpen ? '<button class="searchcancel" data-act="search-cancel">취소</button>' : '') +
         '</div>' +
