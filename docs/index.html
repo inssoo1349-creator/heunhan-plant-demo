@@ -3165,53 +3165,64 @@
   .gcard .glog .i{ width:14px; height:14px; }
   .gcard .glog b{ font-size:15px; }
 
-  /* 흔식이 사용 설명서 — 큰 글씨 네이티브 HTML 8장 */
-  .manstage{ padding:4px 10px; }
-  .manslide{ position:relative; z-index:1; width:100%; max-width:calc((100vh - 190px) * 0.5625); aspect-ratio:9/16; max-height:100%; display:flex; flex-direction:column; justify-content:center; gap:14px; padding:24px 22px; border-radius:22px; overflow:hidden; box-shadow:0 10px 30px rgba(0,0,0,.45);
+  /* 흔식이 사용 설명서 — 큰 글씨 네이티브 HTML 8장 (b4: 360×620 잘림 0 · 황금 비율 3:5 · 오른쪽 끝 새싹 장식) */
+  .manhead{ min-height:50px; padding:calc(env(safe-area-inset-top) + 4px) 8px 2px 16px; }
+  .manfoot{ padding:6px 12px calc(8px + env(safe-area-inset-bottom)); }
+  .manbtn{ height:44px; }
+  .manstage{ padding:2px 8px; }
+  .manslide{ position:relative; z-index:1; width:100%; max-width:calc((100vh - 116px) * 0.6); aspect-ratio:3/5; max-height:100%; display:flex; flex-direction:column; justify-content:flex-start; gap:8px; padding:18px 18px 10px; border-radius:22px; overflow-x:hidden; overflow-y:auto; scrollbar-width:none; box-shadow:0 10px 30px rgba(0,0,0,.45);
     --ms-bg1:#F6FBF3; --ms-bg2:#E4F1E1; --ms-fg:#12301F; --ms-fg2:#2A4835; --ms-accent:#176B44; --ms-soft:#DCEFD9; --ms-line:#C4DCC4; --ms-chip:#FFFFFF;
     background:linear-gradient(160deg, var(--ms-bg1) 0%, var(--ms-bg2) 100%); color:var(--ms-fg); }
-  @supports (height: 100dvh){ .manslide{ max-width:calc((100dvh - 190px) * 0.5625); } }
+  .manslide::-webkit-scrollbar{ display:none; }
+  @supports (height: 100dvh){ .manslide{ max-width:calc((100dvh - 116px) * 0.6); } }
   @media (prefers-color-scheme: dark){
     .manslide{ --ms-bg1:#1B3024; --ms-bg2:#12231A; --ms-fg:#EDF8F0; --ms-fg2:#C6DECE; --ms-accent:#8FE0B0; --ms-soft:#22382B; --ms-line:#34513F; --ms-chip:#1E3327; }
   }
-  .mskick{ font-size:15px; font-weight:800; letter-spacing:-.1px; color:var(--ms-accent); }
-  .msttl{ font-family:'Jua','Pretendard',sans-serif; font-size:clamp(26px, 7.4vw, 32px); line-height:1.22; letter-spacing:-.5px; color:var(--ms-fg); word-break:keep-all; }
-  .msbig{ display:inline-flex; align-items:center; gap:6px; align-self:flex-start; padding:6px 12px 7px; border-radius:12px; background:var(--ms-soft); color:var(--ms-accent); font-size:clamp(17px, 4.9vw, 20px); font-weight:800; line-height:1.3; letter-spacing:-.3px; word-break:keep-all; }
-  .mslist{ display:flex; flex-direction:column; gap:10px; margin:0; padding:0; list-style:none; }
-  .mslist li{ display:flex; align-items:flex-start; gap:8px; font-size:clamp(16px, 4.8vw, 19px); line-height:1.5; font-weight:600; color:var(--ms-fg2); letter-spacing:-.25px; word-break:keep-all; overflow-wrap:break-word; }
-  .mslist li .msdot{ flex:0 0 8px; width:8px; height:8px; margin-top:9px; border-radius:50%; background:var(--ms-accent); }
+  .mskick{ font-size:14px; font-weight:800; line-height:1.25; letter-spacing:-.1px; color:var(--ms-accent); word-break:keep-all; }
+  .msttl{ font-family:'Jua','Pretendard',sans-serif; font-size:clamp(23px, 6.6vw, 30px); line-height:1.2; letter-spacing:-.5px; color:var(--ms-fg); word-break:keep-all; margin:0 0 2px; }
+  .msbig{ display:inline-flex; align-items:center; gap:5px; align-self:flex-start; padding:5px 11px 6px; border-radius:11px; background:var(--ms-soft); color:var(--ms-accent); font-size:clamp(15px, 4.3vw, 18px); font-weight:800; line-height:1.25; letter-spacing:-.3px; word-break:keep-all; }
+  .mslist{ display:flex; flex-direction:column; gap:5px; margin:0; padding:0; list-style:none; }
+  .mslist li{ display:flex; align-items:flex-start; gap:7px; font-size:clamp(14.5px, 4.2vw, 17px); line-height:1.32; font-weight:600; color:var(--ms-fg2); letter-spacing:-.25px; word-break:keep-all; overflow-wrap:break-word; }
+  .mslist li .msdot{ flex:0 0 7px; width:7px; height:7px; margin-top:6px; border-radius:50%; background:var(--ms-accent); }
   .mslist li b{ font-weight:800; color:var(--ms-fg); }
   .msart{ display:flex; align-items:center; justify-content:center; }
   .msart svg{ width:100%; height:100%; display:block; }
-  .msart.big{ width:min(58%, 190px); aspect-ratio:1/1; margin:0 auto; }
-  .msart.mid{ width:min(38%, 120px); aspect-ratio:1/1; margin:0 auto; }
-  .msbubble{ align-self:center; position:relative; padding:10px 16px 11px; border-radius:18px; background:var(--ms-chip); border:1.5px solid var(--ms-line); font-size:clamp(16px,4.8vw,19px); font-weight:800; color:var(--ms-fg); letter-spacing:-.25px; text-align:center; word-break:keep-all; }
-  .mssub{ font-size:clamp(16px, 4.8vw, 19px); line-height:1.55; font-weight:600; color:var(--ms-fg2); letter-spacing:-.25px; word-break:keep-all; overflow-wrap:break-word; }
-  .mstags{ display:flex; flex-wrap:wrap; gap:6px; }
-  .mstags span{ display:inline-flex; align-items:center; height:36px; padding:0 11px; border-radius:10px; background:var(--ms-chip); border:1.5px solid var(--ms-line); font-size:15px; font-weight:800; color:var(--ms-accent); letter-spacing:-.2px; white-space:nowrap; }
-  .msrows{ display:flex; flex-direction:column; gap:7px; }
-  .msrow{ display:flex; align-items:center; justify-content:space-between; gap:8px; padding:10px 12px; border-radius:12px; background:var(--ms-chip); border:1px solid var(--ms-line); font-size:15.5px; font-weight:700; color:var(--ms-fg); letter-spacing:-.2px; }
+  .msart.big{ flex:0 0 80px; width:80px; height:80px; margin:0 auto; }
+  .msart.mid{ width:min(36%, 104px); aspect-ratio:1/1; margin:2px auto 0; }
+  .msbubble{ display:inline-flex; align-items:center; justify-content:center; align-self:center; height:32px; padding:6px 16px; line-height:1; margin:2px auto 8px; border-radius:999px; background:var(--ms-chip); border:1.5px solid var(--ms-line); font-size:clamp(15px, 4.3vw, 17px); font-weight:800; color:var(--ms-fg); letter-spacing:-.25px; text-align:center; word-break:keep-all; white-space:nowrap; }
+  .mssub{ font-size:clamp(14.5px, 4.2vw, 17px); line-height:1.42; font-weight:600; color:var(--ms-fg2); letter-spacing:-.25px; word-break:keep-all; overflow-wrap:break-word; }
+  .mstags{ display:flex; flex-wrap:wrap; gap:5px; }
+  .mstags span{ display:inline-flex; align-items:center; height:30px; padding:0 10px; border-radius:10px; background:var(--ms-chip); border:1.5px solid var(--ms-line); font-size:14px; font-weight:800; color:var(--ms-accent); letter-spacing:-.2px; white-space:nowrap; }
+  .msrows{ display:flex; flex-direction:column; gap:5px; }
+  .msrow{ display:flex; align-items:center; justify-content:space-between; gap:8px; padding:8px 10px; border-radius:11px; background:var(--ms-chip); border:1px solid var(--ms-line); font-size:14.5px; font-weight:700; color:var(--ms-fg); letter-spacing:-.2px; word-break:keep-all; }
   .msrow b{ font-weight:800; color:var(--ms-accent); white-space:nowrap; }
-  .msweather{ display:flex; align-items:center; justify-content:center; gap:8px; }
-  .mscity{ flex:1 1 0; padding:10px 8px; border-radius:13px; background:var(--ms-chip); border:1px solid var(--ms-line); text-align:center; }
-  .mscity span{ display:block; font-size:14px; font-weight:700; color:var(--ms-fg2); letter-spacing:-.2px; }
-  .mscity b{ display:block; margin-top:2px; font-size:20px; font-weight:800; color:var(--ms-accent); letter-spacing:-.3px; }
-  .msbig_num{ font-family:'Jua','Pretendard',sans-serif; font-size:clamp(52px, 17vw, 76px); line-height:1; color:var(--ms-accent); letter-spacing:-1px; }
-  .msbig_unit{ font-size:clamp(17px, 4.9vw, 20px); font-weight:800; color:var(--ms-fg2); }
-  .mscta{ display:flex; flex-direction:column; gap:10px; margin-top:6px; }
-  .msbtn{ display:flex; align-items:center; justify-content:center; width:100%; min-height:54px; padding:0 14px; border-radius:15px; font-size:clamp(16px,4.9vw,19px); font-weight:800; letter-spacing:-.25px; text-align:center; text-decoration:none; }
+  .msweather{ display:flex; align-items:center; justify-content:center; gap:7px; }
+  .mscity{ flex:1 1 0; padding:8px 6px; border-radius:12px; background:var(--ms-chip); border:1px solid var(--ms-line); text-align:center; }
+  .mscity span{ display:block; font-size:13px; font-weight:700; color:var(--ms-fg2); letter-spacing:-.2px; }
+  .mscity b{ display:block; margin-top:1px; font-size:19px; font-weight:800; color:var(--ms-accent); letter-spacing:-.3px; }
+  .msbig_num{ font-family:'Jua','Pretendard',sans-serif; font-size:clamp(42px, 13vw, 62px); line-height:1; color:var(--ms-accent); letter-spacing:-1px; }
+  .msbig_unit{ font-size:clamp(15px, 4.3vw, 18px); font-weight:800; color:var(--ms-fg2); }
+  .msext{ font-size:12.5px; line-height:1.3; font-weight:700; color:var(--ms-fg2); letter-spacing:-.2px; text-align:center; word-break:keep-all; }
+  .mscta{ display:flex; flex-direction:column; gap:8px; margin-top:4px; }
+  .msbtn{ display:flex; align-items:center; justify-content:center; width:100%; min-height:46px; padding:0 14px; border-radius:14px; font-size:clamp(15px, 4.2vw, 17px); font-weight:800; letter-spacing:-.25px; text-align:center; text-decoration:none; word-break:keep-all; }
   .msbtn.primary{ background:var(--ms-accent); color:#FFFFFF; }
   @media (prefers-color-scheme: dark){ .msbtn.primary{ color:#0E2317; } }
   .msbtn.primary:active{ filter:brightness(.95); }
   .msbtn.ghost{ background:var(--ms-chip); border:1.5px solid var(--ms-accent); color:var(--ms-accent); }
   .msbtn.ghost:active{ filter:brightness(.97); }
+  /* 카드 하단 — 은은한 초록 그라데이션 선 + 오른쪽 끝 오동통 새싹 (margin-top:auto 로 위아래 여백 대칭) */
+  .msfoot{ position:relative; flex:0 0 auto; min-height:32px; margin-top:auto; display:flex; align-items:flex-end; justify-content:flex-end; padding-top:4px; }
+  .msfline{ position:absolute; left:0; right:0; bottom:6px; height:2px; border-radius:2px; background:linear-gradient(90deg, var(--ms-line) 0%, var(--ms-accent) 100%); opacity:.75; }
+  .mssprout{ position:relative; z-index:1; width:32px; height:32px; display:block; margin-right:1px; }
   /* 표지(1장)는 라이트·다크 모두 짙은 초록 바탕 */
   .manslide.ms1{ --ms-bg1:#17462F; --ms-bg2:#0E2C1D; --ms-fg:#F4FBF6; --ms-fg2:#D5EEDD; --ms-accent:#D9F27B; --ms-soft:rgba(255,255,255,.14); --ms-chip:rgba(255,255,255,.12); --ms-line:rgba(255,255,255,.26); background:linear-gradient(160deg, var(--ms-bg1) 0%, var(--ms-bg2) 100%); }
   .manslide.ms1 .msbig{ color:#EAF7B0; }
+  .manslide.ms1{ padding-top:24px; }
   .mscoverlog{ display:flex; align-items:center; gap:10px; }
   .mscoverlog .msart{ width:58px; height:58px; flex:0 0 58px; }
-  .msword{ font-family:'Jua','Pretendard',sans-serif; font-size:clamp(34px, 10vw, 44px); line-height:1; letter-spacing:-.5px; color:#FFFFFF; }
+  .msword{ font-family:'Jua','Pretendard',sans-serif; font-size:clamp(32px, 9.6vw, 42px); line-height:1.02; letter-spacing:-.5px; color:#FFFFFF; }
   .msrule{ height:1px; background:var(--ms-line); margin:2px 0; }
+
   /* 펼친 1~5위 목록: 긴 품종명도 잘리지 않게 두 줄 허용 */
   .tick .rankline{ align-items:center; padding:10px 12px; }
   .tick .rankname{ white-space:normal; overflow:visible; text-overflow:clip; word-break:keep-all; overflow-wrap:break-word; line-height:1.32; }
@@ -3237,6 +3248,49 @@
     .stbadge.reserved{ color:var(--terra); }
     .photolabel b{ color:var(--terra); }
   }
+  /* ---------- 2027-01-01 b4: 마감 12종 + 전 화면 정렬·잘림·낱말끊김·대비 교정 ---------- */
+  /* 1) 도감 검색창 ↔ 속 칩 줄 여백 11px */
+  .pgenchips{ margin-top:11px; }
+  /* 2) 낱말 단위 줄바꿈 — body 에서 물려받고, 예전에 글자 단위로 끊던 곳도 낱말 단위로 */
+  body{ word-break:keep-all; overflow-wrap:break-word; }
+  .dtraittext,.ctextb,.rxdbody,.rxrtxt,.gname,.cldet{ word-break:keep-all; overflow-wrap:break-word; }
+  /* 6) 홈 목록 맨 아래 카드가 + 글쓰기 플로팅 버튼에 가리지 않게 */
+  .feedlist,.plist,.rxlist,.garden{ padding-bottom:calc(144px + env(safe-area-inset-bottom)); }
+  /* 6) AD · 제휴 배지 대비 강화 (라이트 7.9:1 · 다크 9.8:1) */
+  .adbadge{ font-size:12px; font-weight:800; color:var(--fg-2); background:var(--chip); border:1px solid var(--sage); border-radius:5px; padding:2px 6px; letter-spacing:-.1px; white-space:nowrap; }
+  /* 6) 체험용 예시 데이터 안내 태그 (헤더 한 줄) */
+  .phrow{ display:flex; align-items:center; gap:8px; }
+  .sampletag{ flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; height:22px; padding:0 8px; border-radius:999px; background:var(--chip); border:1px solid var(--line); color:var(--fg-2); font-size:11.5px; font-weight:800; letter-spacing:-.1px; white-space:nowrap; line-height:1; }
+  /* 12) 나의 활동 배지 ✓ 여백·줄바꿈 */
+  .acttxt b{ word-break:keep-all; overflow-wrap:break-word; line-height:1.3; }
+  .actcard.on{ padding-right:28px; }
+  .actmark{ right:7px; top:7px; }
+  /* 11) 내 계정 — 이용 가이드 · 흔식이 사용 설명서 8장 바로 열기 버튼 */
+  .acguides{ display:grid; grid-template-columns:auto 1fr; gap:6px; margin-top:8px; }
+  .acguide{ display:flex; align-items:center; gap:6px; min-width:0; height:44px; padding:0 10px; border:1px solid var(--line); border-radius:12px; background:var(--bg); text-align:left; }
+  .acguide:active{ background:var(--chip); }
+  .acgue{ flex:0 0 auto; font-size:15px; line-height:1; }
+  .acgut{ flex:1 1 auto; min-width:0; font-size:13.5px; font-weight:800; letter-spacing:-.25px; color:var(--fg); word-break:keep-all; white-space:nowrap; }
+  .acguide .i{ flex:0 0 11px; width:11px; height:11px; stroke-width:2.3; color:var(--muted); }
+  /* 3) 좌측 서랍 상추 등급 기준 — '20회'만 혼자 떨어지지 않게 조각 단위로 묶음 */
+  .stgseg{ display:inline-block; white-space:nowrap; }
+  /* b4 전 화면 교정: 글자 잘림 방지용 공통(좁은 칸에서 낱말 유지) */
+  .gnamerow{ align-items:center; }
+  /* b4 전 화면 정렬 교정: 아이콘+글자 버튼의 좌우 여백을 대칭으로 (내용 정중앙) */
+  .fab{ padding:0 14px; gap:5px; }
+  .gadd{ padding:0 10px; }
+  .gbackbtn{ padding:0 7px; }
+  .mocknote{ padding:6px 16px calc(8px + env(safe-area-inset-bottom)); }
+  /* b4 대비 교정: 처방 배지·로그아웃·설정 경고 값 4.5:1 이상 (라이트) */
+  .rxd,.lgsignout,.setrow.warn .setv{ color:#9A4F34; }
+  @media (prefers-color-scheme: dark){ .rxd,.lgsignout,.setrow.warn .setv{ color:var(--rx); } }
+  /* 다크 모드 대비 교정: 사진 위 흰 하트 알약은 항상 진한 글씨 · 브랜드 버튼은 흰 글씨 4.5:1 이상 */
+  .pgheart{ color:#4B4B4B; }
+  .pgheart.on{ color:#C0374B; }
+  @media (prefers-color-scheme: dark){
+    :root{ --brand-bg:#1F7C50; }
+    .regchip .rx{ color:var(--brand); }
+  }
 
   /* ---------- 체험판 상단 안내 바 (공개 미리보기 전용 · 앱 본체와 무관) ---------- */
   .demobar{ width:100%; background:linear-gradient(180deg, #163F2D 0%, #143A2A 100%); color:#EAF2EC; border-bottom:1px solid rgba(228,240,108,.22); position:relative; z-index:10; }
@@ -3245,7 +3299,7 @@
   .demobar-title{ display:flex; align-items:center; gap:6px; font-size:13.5px; font-weight:800; line-height:1.25; letter-spacing:-.25px; color:#EAF2EC; white-space:nowrap; }
   .demobar-dot{ flex:0 0 6px; width:6px; height:6px; border-radius:50%; background:#E4F06C; box-shadow:0 0 0 3px rgba(228,240,108,.16); }
   .demobar-sub{ margin-top:3px; font-size:11px; font-weight:600; line-height:1.35; letter-spacing:-.15px; color:#B7D1C0; word-break:keep-all; }
-  .demobar-cta{ flex:0 0 auto; display:inline-flex; align-items:center; height:34px; padding:0 14px; border-radius:999px; background:#E4F06C; color:#143A2A; font-size:12.5px; font-weight:800; letter-spacing:-.2px; text-decoration:none; white-space:nowrap; box-shadow:0 2px 8px rgba(0,0,0,.2); transition:transform .12s ease, filter .12s ease; }
+  .demobar-cta{ flex:0 0 auto; display:inline-flex; align-items:center; height:34px; padding:0 14px; border-radius:999px; background:#E4F06C; color:#143A2A; font-size:11.5px; font-weight:800; letter-spacing:-.2px; text-decoration:none; white-space:nowrap; box-shadow:0 2px 8px rgba(0,0,0,.2); transition:transform .12s ease, filter .12s ease; }
   .demobar-cta:hover{ filter:brightness(1.05); }
   .demobar-cta:active{ transform:scale(.96); }
   .demobar-cta:focus-visible{ outline:2px solid #EAF2EC; outline-offset:2px; }
@@ -3266,7 +3320,7 @@
       <p class="demobar-title"><span class="demobar-dot" aria-hidden="true"></span>미리 써 보기 체험판</p>
       <p class="demobar-sub">실제 거래·채팅은 정식 출시 후 열려요</p>
     </div>
-    <a class="demobar-cta" href="https://docs.google.com/forms/d/e/1FAIpQLSf-_8O2n3F7ohONv3zRGrj9GzSBGKScXTskK9nKm4WwQVWtog/viewform" target="_blank" rel="noopener">출시 알림 →</a>
+    <a class="demobar-cta" href="https://docs.google.com/forms/d/e/1FAIpQLSf-_8O2n3F7ohONv3zRGrj9GzSBGKScXTskK9nKm4WwQVWtog/viewform" target="_blank" rel="noopener" aria-label="출시 알림 — 외부 구글 설문으로 이동">출시 알림 (외부 설문 ↗)</a>
   </div>
 </div>
 
@@ -8931,7 +8985,7 @@
         });
         if (!hitAll) return false;
       } else {
-        var hay = (p.title + ' ' + p.desc + ' ' + p.seller.nick + ' ' + p.region + ' ' + p.area + ' ' + p.tags.join(' ') + ' ' + p.tags.map(tagLabel).join(' ')).toLowerCase();
+        var hay = (p.title + ' ' + p.desc + ' ' + p.region + ' ' + p.area + ' ' + p.tags.join(' ') + ' ' + p.tags.map(tagLabel).join(' ')).toLowerCase();
         var qtoks = q.split(/\s+/).filter(function(x){ return !!x; });
         for (var qi2 = 0; qi2 < qtoks.length; qi2++){
           if (hay.indexOf(qtoks[qi2]) < 0) return false;
@@ -9751,7 +9805,7 @@
 
     var hidN = Object.keys(hid).length;
     $('#main').innerHTML =
-      '<header class="pagehead"><h1>채팅</h1></header>' +
+      '<header class="pagehead phrow"><h1>채팅</h1><span class="sampletag">예시 데이터</span></header>' +
       '<div class="banner"><svg class="i"><use href="#i-chat"/></svg><span>지역 제한 없이 전국 식집사와 바로 대화해요. 부산·제주 판매자에게도 물어보세요.</span></div>' +
       (hidN ? '<div class="chathide">🚫 차단한 집사 ' + hidN + '명과의 대화는 숨겼어요 · <button data-act="settings-open" data-from="chats">차단 관리</button></div>' : '') +
       '<div class="chatlist">' + rows + '</div>';
@@ -12314,8 +12368,8 @@ function stickerTrayHTML(){
   function gardenNudgeHTML(list){
     var due = list.filter(function(p){ return p.water && daysSince(p.water) >= 5; });
     var msg = due.length
-      ? '💧 오늘 물 줄 때 됐어요 · ' + due[0].name + (due.length > 1 ? ' 외 ' + (due.length - 1) + '그루' : '')
-      : '🌿 오늘 챙길 물주기는 없어요. 잎 상태만 한 번 봐 주세요.';
+      ? '💧 겉흙 확인해 보세요 · ' + due[0].name + (due.length > 1 ? ' 외 ' + (due.length - 1) + '그루' : '')
+      : '🌿 최근 물준 아이들이에요. 잎·과습·벌레 한 번 체크!';
     return '<div class="gnudge" id="gNudge"><span>' + esc(msg) + '</span></div>';
   }
 
@@ -12350,9 +12404,19 @@ function stickerTrayHTML(){
     if (wa != null) rows.push('<span class="gsumi" aria-hidden="true">💧</span><span><b>물주기</b> 평균 ' + wa + '일 간격' + (wg != null ? ' · 최근 ' + wg + '일 만' : '') + '</span>');
     else if (wg != null) rows.push('<span class="gsumi" aria-hidden="true">💧</span><span><b>물주기</b> 최근 ' + wg + '일 만</span>');
     var f = lastCareOf(p, 'fert');
-    if (f) rows.push('<span class="gsumi" aria-hidden="true">🧪</span><span><b>마지막 비료</b> · ' + esc(f.detail || '비료') + (f.date ? ' (' + mdText(f.date) + ')' : '') + '</span>');
+    if (f){
+      var fd = (f.detail || '').trim();
+      var fdt = f.date ? mdText(f.date) : '';
+      rows.push('<span class="gsumi" aria-hidden="true">🧪</span><span><b>최근 비료</b> · ' +
+        (fd && fd !== '비료' ? esc(fd) + (fdt ? ' (' + fdt + ')' : '') : (fdt || '날짜 없음')) + '</span>');
+    }
     var t = lastCareOf(p, 'treat');
-    if (t) rows.push('<span class="gsumi" aria-hidden="true">🛡️</span><span><b>마지막 방제</b> · ' + esc(t.detail || '방제') + (t.date ? ' (' + mdText(t.date) + ')' : '') + '</span>');
+    if (t){
+      var td = (t.detail || '').trim();
+      var tdt = t.date ? mdText(t.date) : '';
+      rows.push('<span class="gsumi" aria-hidden="true">🛡️</span><span><b>최근 방제</b> · ' +
+        (td && td !== '방제' ? esc(td) + (tdt ? ' (' + tdt + ')' : '') : (tdt || '날짜 없음')) + '</span>');
+    }
     if (!rows.length) return '';
     return '<div class="gsum">' + rows.map(function(r){ return '<div class="gsumrow">' + r + '</div>'; }).join('') + '</div>';
   }
@@ -12389,7 +12453,7 @@ function stickerTrayHTML(){
 
   function plantListHTML(list){
     if (!list.length){
-      return '<div class="empty"><b>아직 담은 식물이 없어요</b>키우는 식물을 담으면 물·비료·분갈이·방제 기록을 날짜별로 쌓을 수 있어요.' +
+      return '<div class="empty"><b>아직 담은 식물이 없어요</b>키우는 식물을 담으면 물·비료·분갈이·방제를 날짜별로 관리할 수 있어요.' +
         '<button data-act="gp-add">식물 추가</button></div>';
     }
     return '<div class="glist" id="gList">' + list.map(plantCardHTML).join('') + '</div>';
@@ -12663,6 +12727,15 @@ var STAGE_PAL = {
     out.push('팁·처방전 ' + s.need.tips + '회');
     return out.join(' · ');
   }
+  /* 등급 조건을 조각 단위로 — 좁은 칸에서 '20회'만 혼자 떨어지지 않게 */
+  function stageNeedHTML(s){
+    if (!s) return '';
+    if (s.n === 1) return '<span class="stgseg">가입하면 바로</span>';
+    var arr = ['방문 ' + s.need.visits + '일'];
+    if (s.need.deals) arr.push('거래 ' + s.need.deals + '회');
+    arr.push('팁·처방전 ' + s.need.tips + '회');
+    return arr.map(function(t, i){ return '<span class="stgseg">' + esc(t + (i < arr.length - 1 ? ' ·' : '')) + '</span>'; }).join(' ');
+  }
   /* 상추 등급 배지 — 닉네임 옆에 붙는 작은 표식 (판매글·프로필·시트 공용) */
   function stageBadgeHTML(pg, extra){
     var s = stageOfProgress(pg);
@@ -12726,7 +12799,7 @@ var STAGE_PAL = {
       return '<li class="stgrow' + (on ? ' on' : '') + '" data-stage="' + s.n + '"' + (on ? ' aria-current="true"' : '') + '>' +
         '<span class="stgemo" aria-hidden="true">' + stageArtSVG(s.n) + '</span>' +
         '<span class="stgtx"><span class="stgname">' + esc(s.name) + '</span>' +
-          '<span class="stgrange">' + esc(stageNeedText(s)) + '</span></span>' +
+          '<span class="stgrange">' + stageNeedHTML(s) + '</span></span>' +
         (on ? '<span class="stgcur">' + (isMe ? '내 등급' : '지금') + '</span>' : '') +
       '</li>';
     }).join('');
@@ -14189,7 +14262,7 @@ var STAGE_PAL = {
       '<header class="feedhead">' +
         '<div class="gheadtop">' +
           '<button class="gmenu" data-act="gdrawer-open" aria-label="내 식물장 메뉴 열기"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>' +
-          '<h1>내 식물장</h1><span class="spacer"></span>' +
+          '<h1>내 식물장</h1><span class="sampletag">예시 데이터</span><span class="spacer"></span>' +
           '<button class="gadd" data-act="gp-add"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>식물 추가</button>' +
         '</div>' +
         gardenMainBarHTML() +
@@ -14963,13 +15036,15 @@ var STAGE_PAL = {
   '</svg>';
   var termsSel = { use:false, priv:false, age:false, mkt:false, photo:false };
   var termsUi = { mode:'gate', open:{} };
+  var termsPending = null;   /* 약관 동의 뒤에 이어서 할 행동 (글쓰기·채팅) */
 
   function termsAgreed(){ return LS.get('terms:agreed') === '1'; }
   /* 먼저 둘러보기 — 체험을 고른 동안에는 게이트를 다시 띄우지 않는다(쓰기 액션에서 다시 안내) */
   function termsSkipped(){ return SS.get('terms:skip') === '1'; }
-  function needTerms(){
+  function needTerms(pend){
     if (termsAgreed()) return false;
     toast('글쓰기·채팅은 약관 동의가 필요해요');
+    termsPending = pend || null;
     openTerms('gate');
     return true;
   }
@@ -15114,6 +15189,7 @@ var STAGE_PAL = {
   }
   /* 약관 창에서 뒤로가기 — 첫 화면 게이트면 '먼저 둘러보기'와 같게, 그 밖에는 그냥 닫기 */
   function termsBack(){
+    termsPending = null;
     if (termsUi.back === 'skip'){
       SS.set('terms:skip', '1');
       closeTerms();
@@ -15133,6 +15209,9 @@ var STAGE_PAL = {
     closeTerms();
     toast('환영해요! 흔한식물을 시작할게요');
     maybeShowInviteWelcome();
+    var tp = termsPending;
+    termsPending = null;
+    if (tp) runPendingAction(tp);
   }
   function revokeTerms(el){
     if (el && el.dataset.armed !== '1'){
@@ -15258,6 +15337,10 @@ var STAGE_PAL = {
           '<span class="acwho"><b>' + esc(MY_NICK) + '</b><span>식집사 닉네임 · 프로필 사진</span></span>' +
           '<span class="acpen"><svg class="i" aria-hidden="true"><use href="#i-edit"/></svg>수정</span>' +
         '</button>' +
+        '<div class="acguides">' +
+          '<button class="acguide" data-act="guide-open" data-from="account" aria-label="이용 가이드 열기"><span class="acgue" aria-hidden="true">📖</span><span class="acgut">이용 가이드</span><svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></button>' +
+          '<button class="acguide" data-act="manual-open" aria-label="흔식이 사용 설명서 8장 열기"><span class="acgue" aria-hidden="true">📘</span><span class="acgut">흔식이 사용 설명서 8장</span><svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></button>' +
+        '</div>' +
         activityAccountHTML() +
         '<button class="gdlink" data-act="settings-open" data-from="account" aria-label="개인 설정 · 품종 키워드, 알림음, 프로필, 차단 관리, 이용 가이드">' +
           '<span class="gdlico" aria-hidden="true"><svg class="i"><use href="#i-gear"/></svg></span>' +
@@ -16053,7 +16136,7 @@ var STAGE_PAL = {
     var nick = parseInviteNick();
     if (!nick) return false;
     if (SS.get('invite:shown:' + encodeURIComponent(nick)) === '1') return false;
-    if (!termsAgreed() && !termsSkipped()) return false;
+    if (!termsAgreed() && !termsSkipped() && SS.get('guide_popup_seen') !== '1' && !guidePopupHide()) return false;
     SS.set('invite:shown:' + encodeURIComponent(nick), '1');
     openWelcome({ nick: nick });
     return true;
@@ -16487,7 +16570,7 @@ var STAGE_PAL = {
     if (i === 1){
       return '<p class="mskick">흔식이 인사</p>' +
         '<div class="msart big" aria-hidden="true">' + stageArtSVG(2) + '</div>' +
-        '<p class="msbubble">안녕! 나는 흔식이 🌱</p>' +
+        '<p class="msbubble">안녕! 나는 흔식이</p>' +
         '<h3 class="msttl">식물만 거래하는<br>초록 장터</h3>' +
         manualList(['누구나 아는 <b>흔한 상추</b>처럼 부담 없이', '이웃 동네부터 <b>전국 식집사</b>까지 한곳에서', '팔고, 사고, 물어보고 — 식물 이야기만 가득']);
     }
@@ -16533,10 +16616,28 @@ var STAGE_PAL = {
     return '<p class="mskick">이제 시작해 볼까요?</p>' +
       '<h3 class="msttl">지금 바로<br>둘러보세요</h3>' +
       '<p class="mssub">마음에 드는 식물을 구경하고, 궁금한 건 채팅으로 물어보세요. 출시 소식도 받아 볼 수 있어요.</p>' +
+      '<p class="msext">출시 알림은 외부 구글 설문으로 이동해요 ↗</p>' +
       '<div class="mscta">' +
         '<button class="msbtn primary" data-act="manual-done">지금 바로 둘러보기</button>' +
-        '<a class="msbtn ghost" href="' + MANUAL_FORM_URL + '" target="_blank" rel="noopener">출시 알림 설문 열기</a>' +
+        '<a class="msbtn ghost" href="' + MANUAL_FORM_URL + '" target="_blank" rel="noopener">출시 알림 설문 열기 ↗</a>' +
       '</div>';
+  }
+  /* 카드 하단 장식 — 은은한 초록 그라데이션 선 + 오른쪽 끝 오동통 새싹 (이모지 아님) */
+  function manualFootHTML(){
+    return '<div class="msfoot" aria-hidden="true">' +
+      '<span class="msfline"></span>' +
+      '<svg class="mssprout" viewBox="0 0 44 44" focusable="false">' +
+        '<path d="M13.6 40.5c2.8-4 6.4-6 10.7-6s7.9 2 10.7 6Z" fill="#A9744F"/>' +
+        '<path d="M15 39.5c2.5-2.6 5.5-3.9 9.3-3.9 1.8 0 3.5.4 5 1.1-3.7.3-7 1.3-9.8 2.8Z" fill="#C08D67" opacity=".75"/>' +
+        '<path d="M24.3 36.2V25.2" stroke="#3F8E47" stroke-width="2.6" stroke-linecap="round"/>' +
+        '<path d="M23.6 29.2C16.8 29.2 11.7 25 10.6 17.4c7.9.1 13 4.2 13.6 11.6Z" fill="#5BB868"/>' +
+        '<path d="M14.2 20.9c2.3 1.7 4.8 2.7 7.6 3.1" stroke="#A9EDB2" stroke-width="1.4" stroke-linecap="round" opacity=".9"/>' +
+        '<path d="M25 26.8C25.5 18.2 30.9 12.6 40.2 12.4c-.2 9.2-5.6 14.7-15.2 14.4Z" fill="#3E9E52"/>' +
+        '<path d="M28.2 23.2c2.4-1.6 5-2.6 8-3.2" stroke="#A9EDB2" stroke-width="1.4" stroke-linecap="round" opacity=".85"/>' +
+        '<path d="M36.2 3.8l1.1 2.6 2.6 1.1-2.6 1.1-1.1 2.6-1.1-2.6-2.6-1.1 2.6-1.1Z" fill="#F2CF52"/>' +
+        '<circle cx="14.4" cy="10.4" r="1.4" fill="#8FD9A0"/>' +
+      '</svg>' +
+    '</div>';
   }
   function renderManual(){
     var wrap = $('#manual');
@@ -16551,7 +16652,7 @@ var STAGE_PAL = {
       '</div>' +
       '<div class="manstage" id="manStage">' +
         '<div class="manback" data-act="manual-close"></div>' +
-        '<div class="manslide ms' + (i + 1) + '" role="group" aria-label="흔식이 사용 설명서 ' + (i + 1) + '장">' + manualSlideInner(i) + '</div>' +
+        '<div class="manslide ms' + (i + 1) + '" role="group" aria-label="흔식이 사용 설명서 ' + (i + 1) + '장">' + manualSlideInner(i) + manualFootHTML() + '</div>' +
       '</div>' +
       '<div class="manfoot">' +
         '<button class="manbtn prev" id="manPrev" data-act="manual-prev"' + (i <= 0 ? ' disabled' : '') + '>◀ 이전</button>' +
@@ -16664,6 +16765,8 @@ var STAGE_PAL = {
     navPop('guidepop');
   }
   function guidePopBusy(){
+    var sp = document.getElementById('splash');
+    if (sp && !sp.classList.contains('out')) return true;
     var ids = ['terms', 'welcome', 'sheet', 'lightbox', 'winter', 'manual'];
     for (var i = 0; i < ids.length; i++){
       var n = document.getElementById(ids[i]);
@@ -16730,7 +16833,7 @@ var STAGE_PAL = {
     if (p.act === 'fav') return doFav(p.nick);
   }
   function startCompose(){
-    if (needTerms()) return;
+    if (needTerms({ act:'compose' })) return;
     draftAutosaveFlush();   /* 직전에 쓰던 새 글의 자동 저장이 아직 안 끝났으면 먼저 저장해 둔다 */
     draftEditLock = false;
     state.editId = null;
@@ -16742,7 +16845,7 @@ var STAGE_PAL = {
   function startChat(chatId){
     var chatPost = postById(chatId);
     if (!chatPost || isMyPost(chatPost)) return;  /* 내 글과는 채팅하지 않는다 */
-    if (needTerms()) return;
+    if (needTerms({ act:'chat', id: chatId })) return;
     if (winterHidden()) return goThread(chatId);
     return openWinter(chatId, 'chat');
   }
@@ -17027,12 +17130,15 @@ var STAGE_PAL = {
       return openManual(0);
     }
     if (act === 'guidepop-close'){
-      return closeGuidePopup();
+      closeGuidePopup();
+      maybeShowInviteWelcome();
+      return;
     }
     if (act === 'guidepop-hide'){
       LS.set('guide_popup_hide', '1');
       closeGuidePopup();
       toast('이제 이 안내는 다시 띄우지 않을게요 · 이용 가이드에서 언제든 볼 수 있어요');
+      maybeShowInviteWelcome();
       return;
     }
     if (act === 'terms-item'){
@@ -17060,6 +17166,7 @@ var STAGE_PAL = {
     }
     if (act === 'terms-skip'){
       SS.set('terms:skip', '1');
+      termsPending = null;
       closeTerms();
       toast('먼저 둘러보세요 · 글쓰기나 채팅을 할 땐 약관 동의를 다시 여쭤볼게요');
       maybeShowInviteWelcome();
@@ -18664,7 +18771,7 @@ var STAGE_PAL = {
 
   /* 가격 필터·익명 시세 헬퍼 검증용 (화면 동작에는 쓰지 않음) */
   try { window.__hpPrice = { isJokePrice: isJokePrice, validPriceOfPost: validPriceOfPost, priceLogStats: priceLogStats, priceLogsOf: priceLogsOf, priceHiddenOf: priceHiddenOf, priceGuideKeywordsForTitle: priceGuideKeywordsForTitle, priceGuidePostsForKeywords: priceGuidePostsForKeywords, pediaGenusEntriesFor: pediaGenusEntriesFor, pediaGenusPriceRange: pediaGenusPriceRange }; } catch(e){}
-  if (!termsAgreed() && !termsSkipped()) openTerms('gate');
+  /* b4: 첫 방문에 약관 창이 장터를 가리지 않는다 — 흔식이 사용 설명서 팝업만 1번, 글쓰기·채팅 때 로그인 → 약관 순서 */
   seedRecentIfNeeded();
   noteTodayVisit();   /* 오늘 방문 1일 기록 — 하루에 한 번만 */
   render();
