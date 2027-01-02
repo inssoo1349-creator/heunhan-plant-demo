@@ -3340,6 +3340,122 @@
   .pubopt.on .pubck{ border-color:var(--brand-bg); background:var(--brand-bg); color:#FFFFFF; }
   @media (prefers-color-scheme: dark){ .pubopt.on .pubck{ color:#0E2317; } }
 
+  /* ======================================================================
+     2027-01-02 b6 — 초성 검색 · 거래 채팅 · 내 식물 스마트 필터 · 도감 3탭 ·
+     식물 자랑 연동 · 설명서 1/8 공식 흔식이 · 채팅 상단 카드 스크롤 이동
+     ====================================================================== */
+
+  /* 1) 설명서 1/8 — 공식 흔식이(아기 상추) SVG 색 (work/lettuce/frompage2.svg) */
+  .mscir svg .lg1{ fill:#43A047 }
+  .mscir svg .lg2{ fill:#58B75D }
+  .mscir svg .lg3{ fill:#2E7D32 }
+  .mscir svg .lg4{ fill:#3F9A46 }
+  .mscir svg .leye{ fill:#243128 }
+  .mscir svg .lhi{ fill:#fff }
+  .mscir svg .lblush{ fill:#FFA6B2; opacity:.85 }
+  .mscir svg .lmouth{ fill:none; stroke:#243128; stroke-width:.68; stroke-linecap:round }
+  .mscir svg .lpot{ fill:#CE7F63 }
+  .mscir svg .lrim{ fill:#F6EADB }
+  .mscir svg .lline{ fill:none; stroke:#F6EADB; stroke-width:.85; opacity:.6; stroke-linecap:round }
+  .mscir svg .lrimline{ fill:none; stroke:#B96B50; stroke-width:.5; opacity:.3; stroke-linecap:round }
+  /* 설명서 3/8 채팅 슬라이드 한 줄 안내 */
+  .msnote{ margin:0; font-size:clamp(13.5px, 3.8vw, 15.5px); line-height:1.4; font-weight:800; color:var(--ms-accent); letter-spacing:-.25px; word-break:keep-all; text-align:center; }
+
+  /* 2) 채팅방 — 상단 안내 카드 3종을 메시지 스크롤 영역 안으로 (트레이를 열어도 대화가 보이게) */
+  .chattop{ flex:0 0 auto; display:flex; flex-direction:column; gap:6px; }
+  .chattop .shipbar{ width:100%; margin:0; }
+  .chattop .dealbar{ padding:0; border-bottom:0; background:transparent; }
+  .chattop .chsafe{ margin:0; }
+  .lstrip.deleted{ cursor:default; }
+  .lsdel{ display:inline-flex; align-items:center; height:22px; padding:0 7px; margin-right:4px; border-radius:6px; background:var(--chip); color:var(--fg-2); font-size:12.5px; font-weight:800; letter-spacing:-.2px; vertical-align:middle; }
+  .lstrip .lstitle{ display:flex; align-items:center; min-width:0; }
+  .lstrip .lstitle .lstxt{ min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+
+  /* 3) 거래 채팅 목록 — 구매·판매 배지 · 지역+식물명 · 검색 · 연·월 칩 */
+  .chsearch{ padding:10px 16px 0; }
+  .chsearch .search{ margin-top:0; }
+  .chchips{ display:flex; align-items:center; gap:6px; overflow-x:auto; min-width:0; padding:9px 16px 4px; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+  .chchips::-webkit-scrollbar{ display:none; }
+  .chchip{ flex:0 0 auto; height:34px; padding:0 13px; border-radius:999px; border:1px solid var(--sage); background:var(--field); color:var(--fg-2); font-size:13.5px; font-weight:700; letter-spacing:-.25px; white-space:nowrap; }
+  .chchip.on{ border-color:transparent; background:var(--brand-bg); color:#fff; font-weight:800; }
+  .chchip:active{ filter:brightness(.97); }
+  .chsep{ flex:0 0 1px; width:1px; height:20px; margin:0 2px; background:var(--line); }
+  @media (prefers-color-scheme: dark){ .chchip.on{ background:#1F7C50; } }
+  .crow .ctop{ display:flex; align-items:center; gap:5px; min-width:0; }
+  .crow .ctop .cnick{ min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .ckind{ flex:0 0 auto; display:inline-flex; align-items:center; height:21px; padding:0 6px; border-radius:5px; font-size:12.5px; font-weight:800; letter-spacing:-.2px; line-height:1; white-space:nowrap; }
+  .ckind.buy{ background:var(--brand-soft); color:var(--brand); }
+  .ckind.sell{ background:var(--grain-soft); color:var(--grain); }
+  .cdel{ flex:0 0 auto; display:inline-flex; align-items:center; height:21px; padding:0 6px; border-radius:5px; background:var(--chip); color:var(--fg-2); font-size:12px; font-weight:800; letter-spacing:-.2px; line-height:1; white-space:nowrap; }
+  .cplant{ margin-top:2px; font-size:13.5px; font-weight:700; color:var(--fg-2); letter-spacing:-.2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .crow .clast{ margin-top:1px; }
+  .crow .ctime{ font-variant-numeric:tabular-nums; }
+
+  /* 4) 내 식물 관리 — 슬림 검색창 + 스마트 조건 필터 칩 + 정렬 */
+  .gsmart{ padding:10px 16px 0; }
+  .gsmart .search{ margin-top:0; }
+  .gchiprow{ display:flex; align-items:center; gap:6px; overflow-x:auto; min-width:0; margin-top:8px; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+  .gchiprow::-webkit-scrollbar{ display:none; }
+  .gchip{ flex:0 0 auto; height:34px; padding:0 12px; border-radius:999px; border:1px solid var(--sage); background:var(--field); color:var(--fg-2); font-size:13.5px; font-weight:700; letter-spacing:-.25px; white-space:nowrap; }
+  .gchip.on{ border-color:transparent; background:var(--brand-bg); color:#fff; font-weight:800; }
+  .gchip:active{ filter:brightness(.97); }
+  .gsortrow{ display:flex; align-items:center; gap:6px; overflow-x:auto; min-width:0; margin-top:7px; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+  .gsortrow::-webkit-scrollbar{ display:none; }
+  .gsortlab{ flex:0 0 auto; font-size:13px; font-weight:800; color:var(--muted); letter-spacing:-.2px; white-space:nowrap; }
+  .gsortb{ flex:0 0 auto; height:32px; padding:0 11px; border-radius:9px; border:1px solid var(--line); background:var(--bg); color:var(--fg-2); font-size:13.5px; font-weight:700; letter-spacing:-.25px; white-space:nowrap; }
+  .gsortb.on{ border-color:var(--brand); background:var(--brand-soft); color:var(--brand); font-weight:800; }
+  .gsortb:active{ filter:brightness(.97); }
+  @media (prefers-color-scheme: dark){ .gchip.on{ background:#1F7C50; } }
+  .gcount{ margin:10px 16px 0; font-size:13.5px; font-weight:700; color:var(--fg-2); letter-spacing:-.2px; }
+  .gcount b{ color:var(--brand); font-weight:800; }
+  /* 식물 카드 하단 — 누적 관리 일지 + [자랑하기] / 자랑 중 */
+  .gcardfoot{ display:flex; align-items:center; gap:6px; margin-top:6px; }
+  .gcardfoot .glog{ flex:1; min-width:0; width:auto; margin-top:0; }
+  .gcardfoot .glog, .gbrag{ height:36px; }
+  .gbrag{ flex:0 0 auto; display:inline-flex; align-items:center; gap:3px; padding:0 10px; border:1px dashed var(--line); border-radius:9px; background:var(--bg); font-size:13.5px; font-weight:800; color:var(--brand); letter-spacing:-.25px; white-space:nowrap; }
+  .gbrag:active{ background:var(--chip); }
+  .gbrag.on{ border-style:solid; border-color:transparent; background:var(--brand-bg); color:#fff; }
+  @media (prefers-color-scheme: dark){ .gbrag.on{ background:#1F7C50; } }
+
+  /* 5) 도감 3탭(도감 · 식물 자랑 · 초록처방전) · 내 글만 보기 안내 */
+  .pseg3 button{ padding:0 2px; font-size:13.5px; letter-spacing:-.45px; }
+  .minebar{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin:10px 16px 0; padding:9px 12px; border-radius:12px; background:var(--brand-soft); color:var(--brand); font-size:13.5px; font-weight:800; letter-spacing:-.2px; word-break:keep-all; }
+  .minebar span{ flex:1; min-width:0; }
+  .minebar button{ flex:0 0 auto; height:34px; padding:0 11px; border-radius:999px; border:1px solid var(--brand); background:var(--bg); color:var(--brand); font-size:13.5px; font-weight:800; letter-spacing:-.25px; white-space:nowrap; }
+  .pshowsec{ padding:12px 16px 0; }
+  .showart{ margin-top:8px; width:92px; height:92px; border-radius:12px; overflow:hidden; border:1px solid var(--line); display:grid; place-items:center; }
+  .showart .plant{ width:100%; height:100%; display:block; }
+  .bragcard{ border-color:var(--sage); }
+  .bragdel{ flex:0 0 auto; margin-left:6px; height:30px; padding:0 9px; border-radius:999px; border:1px solid var(--line); background:var(--surface); color:var(--fg-2); font-size:12.5px; font-weight:800; letter-spacing:-.2px; white-space:nowrap; }
+  .bragdel:active{ background:var(--chip); }
+  /* 식물 자랑 시트 */
+  .bragprev{ display:flex; align-items:center; gap:10px; margin-top:10px; padding:10px; border:1px solid var(--line); border-radius:14px; background:var(--field); }
+  .bragthumb{ flex:0 0 58px; width:58px; height:58px; border-radius:12px; overflow:hidden; background:var(--bg); display:grid; place-items:center; }
+  .bragthumb img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .bragthumb .plant{ width:100%; height:100%; display:block; }
+  .bragmeta{ flex:1; min-width:0; }
+  .bragmeta b{ display:block; font-size:15.5px; font-weight:800; letter-spacing:-.25px; word-break:keep-all; }
+  .bragmeta span{ display:block; margin-top:2px; font-size:13.5px; font-weight:600; color:var(--muted); letter-spacing:-.2px; }
+  .bragnote{ margin-top:10px; font-size:13.5px; line-height:1.5; font-weight:600; color:var(--muted); letter-spacing:-.2px; word-break:keep-all; }
+  .sheetfoot .cta.danger{ background:#D9534F; color:#fff; }
+  .sheetfoot .ghost.danger{ color:#C0392B; border-color:#EFC4BF; }
+  @media (prefers-color-scheme: dark){ .sheetfoot .ghost.danger{ color:#F2918A; border-color:#5E2C25; } }
+
+  /* 6) 게시글 삭제 확인 창 안심 안내 */
+  .delnote{ margin-top:10px; padding:11px 12px; border-radius:12px; background:var(--brand-soft); color:var(--green); font-size:14px; font-weight:700; line-height:1.5; letter-spacing:-.2px; word-break:keep-all; }
+
+  /* 7) 초록처방전 예시 답변 배지 */
+  .rxd.sample{ color:var(--warn); background:var(--warn-soft); }
+
+  /* 8) 발송 요일 안내 — 결론 먼저 */
+  .shipwknote .shipwklead{ font-size:14.5px; }
+  .shipwknote .shipwklead b{ color:var(--fg); font-weight:800; }
+
+  /* 짧은 화면(360×620 등)에서는 이모티콘 트레이를 조금 낮춰 열려 있어도 대화가 넉넉히 보이게 */
+  @media (max-height: 680px){
+    .stktray{ max-height: min(36vh, 300px); }
+  }
+
   /* ---------- 체험판 상단 안내 바 (공개 미리보기 전용 · 앱 본체와 무관) ---------- */
   .demobar{ width:100%; background:linear-gradient(180deg, #163F2D 0%, #143A2A 100%); color:#EAF2EC; border-bottom:1px solid rgba(228,240,108,.22); position:relative; z-index:10; }
   .demobar-in{ max-width:480px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 14px; }
@@ -3512,6 +3628,38 @@
   var nfmt = function(n){ return String(n || 0).replace(/\B(?=(\d{3})+(?!\d))/g, ','); };
   var priceText = function(p){ return p > 0 ? nfmt(p) + '원' : '가격 협의'; };
 
+  /* ---------------- 한글 초성 검색 (0KB 자체 함수) ----------------
+     'ㅁㅅㅌㄹ' 처럼 초성만 쳐도 '몬스테라'를 찾는다.
+     장터 · 도감 · 내 식물 관리 · 거래 채팅 네 곳이 이 함수(hqHit)를 같이 쓴다. */
+  var CHO_LIST = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
+  function choOf(str){
+    var t = String(str == null ? '' : str), out = '';
+    for (var i = 0; i < t.length; i++){
+      var c = t.charCodeAt(i);
+      if (c >= 0xAC00 && c <= 0xD7A3){ out += CHO_LIST.charAt(Math.floor((c - 0xAC00) / 588)); continue; }
+      var ch = t.charAt(i);
+      if (ch >= 'ㄱ' && ch <= 'ㅎ'){ out += ch; continue; }
+      if (/[0-9a-zA-Z]/.test(ch)) out += ch.toLowerCase();
+    }
+    return out;
+  }
+  function choOnly(q){ return /^[ㄱ-ㅎ]+$/.test(String(q || '')); }
+  function hqHit(hay, q){
+    var h = String(hay == null ? '' : hay).toLowerCase();
+    var toks = String(q == null ? '' : q).trim().toLowerCase().split(/\s+/).filter(function(t){ return !!t; });
+    if (!toks.length) return true;
+    var hasCho = false;
+    for (var k = 0; k < toks.length; k++){ if (choOnly(toks[k])){ hasCho = true; break; } }
+    var hc = hasCho ? choOf(h) : '';
+    for (var j = 0; j < toks.length; j++){
+      var t = toks[j];
+      if (h.indexOf(t) >= 0) continue;
+      if (choOnly(t) && hc.indexOf(t) >= 0) continue;
+      return false;
+    }
+    return true;
+  }
+
   var LS = {
     get: function(k){ try { return localStorage.getItem(k); } catch(e){ return null; } },
     set: function(k, v){ try { localStorage.setItem(k, v); return true; } catch(e){ return false; } },
@@ -3639,8 +3787,8 @@
   function noPhotoHeroHTML(p){
     return '<div class="hero nophoto">' + NOPH_LEAF_BIG +
       '<span class="npico">아직 실물 사진이 없어요</span>' +
-      '<span class="npcd">' + esc(p.name) + '의 첫 사진을 보태 주시면<br>도감이 더 정확해져요</span>' +
-      '<button class="npbtn" data-act="p-photo" data-id="' + esc(p.id) + '"><span aria-hidden="true">📷</span>첫 사진 보태기</button>' +
+      '<span class="npcd">' + esc(p.name) + '의 첫 사진을 공유해 주시면<br>도감이 더 정확해져요</span>' +
+      '<button class="npbtn" data-act="p-photo" data-id="' + esc(p.id) + '"><span aria-hidden="true">📷</span>첫 사진 공유하기</button>' +
     '</div>';
   }
   function plantThumbHTML(p){
@@ -4182,7 +4330,7 @@
       id:'p35', genus:'알로카시아', family:'천남성과', name:'알로카시아 핑크드래곤 알보', latin:'Alocasia "Pink Dragon"', art:'art-3', kind:'arrow',
       flower:'당찬 매력', origin:'원예 교배종 (동남아 원종 기반 · 분홍 잎자루 계열)',
       temp:'18~27℃', humid:'60~80%', light:'밝은 간접광', water:'겉흙이 마르면 흠뻑', soil:'배양토 5 : 펄라이트 3 : 바크 2',
-      diff:'보통', diffClass:'', tip:'분홍빛을 띠는 잎자루가 이름의 유래예요. 알보 무늬가 든 잎은 초록보다 약하니 무늬 위에 물이 고이지 않게 하고, 새잎이 나올 때 액비를 조금씩 보태 주세요.',
+      diff:'보통', diffClass:'', tip:'분홍빛을 띠는 잎자루가 이름의 유래예요. 알보 무늬가 든 잎은 초록보다 약하니 무늬 위에 물이 고이지 않게 하고, 새잎이 나올 때 액비를 조금씩 더해 주세요.',
       classNote:'핑크드래곤은 유럽에서 오로라(Aurora)를 부르던 유통명이고, 미국에서는 모로코(Morocco)를 이 이름으로 부르기도 해요.',
       keys:'핑크드래곤 핑크 드래곤 알보 민트 분홍 잎자루', market:'알로카시아',
       photo:''
@@ -4565,13 +4713,13 @@
       photo:''
     },
     {
-      id:'p79', genus:'필로덴드론', family:'천남성과', name:'필로덴드론 플로리다 뷰티', latin:'Philodendron "Florida"', art:'art-1', kind:'vine',
+      id:'p79', genus:'필로덴드론', family:'천남성과', name:'필로덴드론 플로리다 뷰티 바리에가타', latin:'Philodendron \'Florida Beauty\' Variegata', art:'art-1', kind:'vine',
       flower:'함께하는 마음', origin:'원예 교배종 (페다툼 × 스콰미페룸)',
       temp:'18~28℃ (겨울 15℃ 이상)', humid:'60~80%', light:'밝은 간접광',
       water:'겉흙이 마르면 충분히', soil:'배양토 5 : 펄라이트 3 : 피트 2',
       diff:'쉬움', diffClass:'easy', tip:'잎이 손가락처럼 갈라지는 교배종이에요. 지지대를 세워 키우면 잎이 더 크게 자라요.',
-      classNote:'무늬가 든 개체는 플로리다 뷰티 바리에가타, 연한 고스트 무늬는 고스트로 함께 팔려요.',
-      keys:'플로리다뷰티 플로리다 그린 바리에가타 고스트 무늬', market:'필로덴드론', credit:'풀렌',
+      classNote:'무늬 없는 초록이는 플로리다 뷰티 그린, 새잎이 흰빛으로 나와 초록으로 변하는 계열은 플로리다 고스트로 구분해요.',
+      keys:'플로리다뷰티 플로리다 뷰티 바리에가타 그린 고스트 무늬', market:'필로덴드론', credit:'풀렌',
       photo:IMG_P79
     },
     {
@@ -6090,7 +6238,7 @@
     if (!nicks.length) return '';
     return '<div class="pcredit">📷 사진 제공: <b>' + nicks.slice(0, 3).map(esc).join(' · ') + '</b></div>';
   }
-  /* 도감 목록 위: 집사들이 보태 준 사진 — 품종별 추가 사진은 최대 3장(도움돼요 많은 순 → 최신 순)만 노출 */
+  /* 도감 목록 위: 집사들이 함께 채운 사진 — 품종별 추가 사진은 최대 3장(도움돼요 많은 순 → 최신 순)만 노출 */
   function pediaCreditStripHTML(){
     var list = [];
     var topIds = {};
@@ -6116,7 +6264,7 @@
     });
     if (!list.length) return '';
     return '<div class="pcdstrip">' +
-      '<div class="pcdhead">📷 집사들이 보태 준 사진 <span>' + list.length + '</span></div>' +
+      '<div class="pcdhead">📷 집사들이 함께 채운 사진 <span>' + list.length + '</span></div>' +
       '<div class="pcdrow">' + list.slice(0, 10).map(function(c){
         var ph = creditPhoto(c);
         var pp = c.pid ? pediaById(c.pid) : null;
@@ -6166,14 +6314,6 @@
     });
     return out;
   }
-  function pediaGenusChipsHTML(){
-    var cur = state.pgenus || '';
-    var all = [''].concat(pediaGenusList());
-    return '<div class="pgenchips" role="tablist" aria-label="속별로 보기">' + all.map(function(g){
-      var on = g === cur;
-      return '<button class="pgen' + (on ? ' on' : '') + '" data-act="pgen" data-g="' + esc(g) + '" role="tab" aria-selected="' + (on ? 'true' : 'false') + '">' + (g ? esc(g) : '전체') + '</button>';
-    }).join('') + '</div>';
-  }
   /* 목록 칩은 온도 범위만 ('18~28℃') — 겨울 하한 같은 설명은 상세 표에서 그대로 보여 준다 */
   function pediaTempChip(p){
     var t = p && p.temp ? String(p.temp) : '';
@@ -6195,7 +6335,7 @@
     '</button>';
   }
 
-  /* ---------------- 도감 · 집사님이 보태 주신 식물 (도감에 새로 올라온 품종) ---------------- */
+  /* ---------------- 도감 · 집사님이 알려 주신 식물 (도감에 새로 올라온 품종) ---------------- */
   function pediaSubs(){
     var out = [];
     LS.keys().forEach(function(k){
@@ -6216,7 +6356,7 @@
       : noPhotoThumbHTML();
     return '<button class="pcard" data-act="psubopen" data-id="' + esc(s.id) + '">' + thumb +
       '<div class="pinfo">' +
-        '<span class="psubok">✨ 보태 주신 식물</span>' +
+        '<span class="psubok">✨ 집사님이 알려 주신 식물</span>' +
         '<div class="pname">' + esc(s.name) + '</div>' +
         '<div class="psubtip">' + esc(s.tip || '키우는 팁은 아직 없어요 · 검수해서 곧 올려 드릴게요') + '</div>' +
       '</div></button>';
@@ -6225,13 +6365,13 @@
     var list = pediaSubs();
     if (!list.length) return '';
     return '<section class="psubsec">' +
-      '<div class="pfind"><b>✨ 보태 주신 식물</b> <span>' + list.length + '</span> 검수 후 도감에 등록돼요</div>' +
+      '<div class="pfind"><b>✨ 집사님이 알려 주신 식물</b> <span>' + list.length + '</span> 검수 후 도감에 등록돼요</div>' +
       list.map(pediaSubCardHTML).join('') +
     '</section>';
   }
   function pediaSubCTAHTML(){
     return '<button class="psubcta" data-act="psub-open">' +
-      '<span class="pse" aria-hidden="true">＋</span><span>도감에 새 식물 · 사진 보태기</span><span class="psa">검수 후 등록</span>' +
+      '<span class="pse" aria-hidden="true">＋</span><span>도감에 새 식물 · 사진 공유</span><span class="psa">검수 후 등록</span>' +
     '</button>';
   }
   function pediaListTopHTML(){
@@ -6245,7 +6385,7 @@
       pediaSubCTAHTML() + (state.pquery.trim() ? '' : pediaCreditStripHTML());
   }
 
-  /* ---------------- 도감 · 사진 보태기 시트 ---------------- */
+  /* ---------------- 도감 · 사진 공유 시트 ---------------- */
   var pphCtx = null;
   function pphSheetHTML(){
     if (!pphCtx) return '';
@@ -6256,12 +6396,12 @@
     return '<div class="sheetback" data-act="sheet-close"></div>' +
       '<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="pphTitle">' +
         '<div class="grab"></div>' +
-        '<div class="sheethead"><h2 id="pphTitle">📷 ' + (first ? '첫 사진 보태기' : '사진 보태기') + '</h2>' +
+        '<div class="sheethead"><h2 id="pphTitle">📷 ' + (first ? '첫 사진 공유하기' : '사진 공유하기') + '</h2>' +
           '<button class="iconbtn sheetx" data-act="sheet-close" aria-label="닫기"><svg class="i"><use href="#i-close"/></svg></button></div>' +
         '<p class="sheetlede"><b>' + esc(p.name) + '</b>에 올릴 사진이에요. 직접 찍은 실물 사진만 올려 주세요. 올리면 도감 사진으로 바로 반영되고, 사진 출처에 <b>' + esc(MY_NICK) + '</b> 닉네임이 함께 표시돼요.</p>' +
         '<div class="pphbox">' +
-          '<button class="pphphoto' + (pphCtx.data ? ' on' : '') + '" id="pphPhoto" data-act="pph-pick" aria-label="보탤 사진 고르기">' +
-            (pphCtx.data ? '<img src="' + pphCtx.data + '" alt="보탤 사진">' : '<span class="pppi" aria-hidden="true">🌿</span><span>사진<br>고르기</span>') +
+          '<button class="pphphoto' + (pphCtx.data ? ' on' : '') + '" id="pphPhoto" data-act="pph-pick" aria-label="공유할 사진 고르기">' +
+            (pphCtx.data ? '<img src="' + pphCtx.data + '" alt="공유할 사진">' : '<span class="pppi" aria-hidden="true">🌿</span><span>사진<br>고르기</span>') +
           '</button>' +
           '<div class="pphtx"><b>' + (pphCtx.data ? '사진을 골랐어요' : '내 기기에서 사진 선택') + '</b>' +
             '<span>잎·줄기·화분이 함께 보이는 사진이 도감에 가장 도움이 돼요.</span></div>' +
@@ -6271,7 +6411,7 @@
           '<span class="rbox">✓</span>' +
           '<span class="rchtx"><b>내가 직접 찍은 사진이에요</b><span>다른 곳에서 받은 사진은 올릴 수 없어요 (저작권)</span></span>' +
         '</button>' +
-        '<div class="pphrew"><span aria-hidden="true">💧</span><span class="pprtx">사진을 보태면 <b>액비 +5방울</b>' + (first ? ' · 이 품종의 첫 사진' : '') + '</span></div>' +
+        '<div class="pphrew"><span aria-hidden="true">💧</span><span class="pprtx">사진을 공유하면 <b>액비 +5방울</b>' + (first ? ' · 이 품종의 첫 사진' : '') + '</span></div>' +
         '<div class="sheetfoot">' +
           '<button class="ghost" data-act="sheet-close">취소</button>' +
           '<button class="cta" id="pphSubmit" data-act="p-photo-submit"' + (ready ? '' : ' disabled') + '>도감에 올리기</button>' +
@@ -6339,7 +6479,7 @@
     toast(gained > 0 ? '사진을 도감에 올렸어요 · 액비 +' + gained + '방울' : '사진을 도감에 올렸어요');
   }
 
-  /* ---------------- 도감에 새 식물 · 사진 보태기 시트 ---------------- */
+  /* ---------------- 도감에 새 식물 · 사진 공유 시트 ---------------- */
   var psubCtx = null;
   function psubSheetHTML(){
     if (!psubCtx) return '';
@@ -6348,18 +6488,18 @@
     return '<div class="sheetback" data-act="sheet-close"></div>' +
       '<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="psubTitle">' +
         '<div class="grab"></div>' +
-        '<div class="sheethead"><h2 id="psubTitle">도감에 새 식물 · 사진 보태기</h2>' +
+        '<div class="sheethead"><h2 id="psubTitle">도감에 새 식물 · 사진 공유</h2>' +
           '<button class="iconbtn sheetx" data-act="sheet-close" aria-label="닫기"><svg class="i"><use href="#i-close"/></svg></button></div>' +
-        '<p class="sheetlede">찾는 품종이 없나요? 이름과 사진, 키우는 팁을 살짝 보태 주세요. 검수 후 <b>도감에 등록해 드릴게요</b>.</p>' +
+        '<p class="sheetlede">찾는 품종이 없나요? 이름과 사진, 키우는 팁을 살짝 나눠 주세요. 검수 후 <b>도감에 등록해 드릴게요</b>.</p>' +
         '<div class="pphrew psubrew"><span aria-hidden="true">💧</span><span class="pprtx">사진을 함께 보내 주시면 검수·등록 후 <b>액비 +5방울</b>을 드려요. 이름만 제보하면 보상이 없어요.</span></div>' +
         '<div class="field"><label for="psubName">이름</label>' +
           '<input id="psubName" type="text" autocomplete="off" maxlength="40" value="' + esc(psubCtx.name) + '" placeholder="예) 알로카시아 제브리나"></div>' +
         '<div class="pphbox">' +
           '<button class="pphphoto' + (psubCtx.photo ? ' on' : '') + '" id="psubPhoto" data-act="psub-pick" aria-label="식물 사진 고르기">' +
-            (psubCtx.photo ? '<img src="' + psubCtx.photo + '" alt="보태 주신 사진">' : '<span class="pppi" aria-hidden="true">🌿</span><span>사진<br>고르기</span>') +
+            (psubCtx.photo ? '<img src="' + psubCtx.photo + '" alt="함께 나눈 사진">' : '<span class="pppi" aria-hidden="true">🌿</span><span>사진<br>고르기</span>') +
           '</button>' +
           '<div class="pphtx"><b>' + (psubCtx.photo ? '사진을 골랐어요' : '사진은 선택이에요') + '</b>' +
-            '<span>사진을 보태 주시면 더 빨리 확인할 수 있어요. 이름만 적어 주셔도 괜찮아요.</span></div>' +
+            '<span>사진을 함께 올려 주시면 더 빨리 확인할 수 있어요. 이름만 적어 주셔도 괜찮아요.</span></div>' +
         '</div>' +
         '<input type="file" id="psubPhotoInput" accept="image/*" hidden>' +
         '<div class="descbox"><textarea id="psubTip" maxlength="200" placeholder="키우는 팁 (선택) · 예) 밝은 간접광, 겉흙이 마르면 물 주기">' + esc(psubCtx.tip) + '</textarea></div>' +
@@ -6369,10 +6509,10 @@
               '<span class="rchtx"><b>내가 직접 찍은 사진이에요</b><span>다른 곳에서 받은 사진은 올릴 수 없어요 (저작권)</span></span>' +
             '</button>'
           : '') +
-        '<div class="psbnote">체험판에서는 보태 주신 내용이 이 기기에만 저장돼요. 실제 운영에서는 <b>검수 후 도감에 등록해 드려요</b>.</div>' +
+        '<div class="psbnote">체험판에서는 함께 나눠 주신 내용이 이 기기에만 저장돼요. 실제 운영에서는 <b>검수 후 도감에 등록해 드려요</b>.</div>' +
         '<div class="sheetfoot">' +
           '<button class="ghost" data-act="sheet-close">취소</button>' +
-          '<button class="cta" id="psubSubmit" data-act="psub-submit"' + (ready && !lack ? '' : ' disabled') + '>보태기</button>' +
+          '<button class="cta" id="psubSubmit" data-act="psub-submit"' + (ready && !lack ? '' : ' disabled') + '>공유하기</button>' +
         '</div>' +
       '</div>';
   }
@@ -6390,12 +6530,12 @@
       '<div class="sheetback" data-act="sheet-close"></div>' +
       '<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="psubvTitle">' +
         '<div class="grab"></div>' +
-        '<div class="sheethead"><h2 id="psubvTitle">✨ 보태 주신 식물</h2>' +
+        '<div class="sheethead"><h2 id="psubvTitle">✨ 집사님이 알려 주신 식물</h2>' +
           '<button class="iconbtn sheetx" data-act="sheet-close" aria-label="닫기"><svg class="i"><use href="#i-close"/></svg></button></div>' +
         '<div class="psbv">' + img +
           '<div class="psbnm">' + esc(s.name) + '</div>' +
           '<div class="psbtip">' + esc(s.tip || '키우는 팁은 아직 등록되지 않았어요.') + '</div>' +
-          '<div class="psbmeta">' + esc(s.nick || '') + ' 집사님이 보태 주셨어요 · 검수 후 도감에 올라가요</div>' +
+          '<div class="psbmeta">' + esc(s.nick || '') + ' 집사님이 알려 주셨어요 · 검수 후 도감에 올라가요</div>' +
         '</div>' +
         '<div class="sheetfoot"><button class="cta" data-act="sheet-close">확인</button></div>' +
       '</div>');
@@ -6422,18 +6562,19 @@
     state.screen = 'pedia';
     render();
     toast(s.photo
-      ? '보태 주셔서 고마워요 · 검수 후 등록되면 💧 액비 +5방울을 드릴게요'
-      : '보태 주셔서 고마워요 · 검수 후 도감에 추가해 드릴게요');
+      ? '함께 채워 주셔서 고마워요 · 검수 후 등록되면 💧 액비 +5방울을 드릴게요'
+      : '함께 채워 주셔서 고마워요 · 검수 후 도감에 추가해 드릴게요');
   }
 
   /* 속(genus) — 같은 속 다른 품종을 검색 결과·도감 상세에 이어 보여 준다.
      검색어가 이미 속 이름 전체라 그 속 품종이 전부 직접 결과에 나오면 묶음은 비어서 자동으로 생략된다. */
   function pediaGenus(p){ return (p && (p.genus || p.family)) || ''; }
   function pediaDirect(q){
-    q = String(q || '').trim().toLowerCase();
+    q = String(q || '').trim();
     return PEDIA.filter(function(p){
       if (!q) return true;
-      return (p.name + ' ' + p.latin + ' ' + p.keys + ' ' + p.family + ' ' + pediaClass(p) + ' ' + pediaGenus(p)).toLowerCase().indexOf(q) >= 0;
+      var hay = p.name + ' ' + p.latin + ' ' + p.keys + ' ' + p.family + ' ' + pediaClass(p) + ' ' + pediaGenus(p);
+      return hqHit(hay, q);
     });
   }
   function pediaSiblings(p){
@@ -6464,15 +6605,11 @@
   }
   function pediaListHTML(){
     var q = state.pquery.trim();
-    var gen = state.pgenus || '';
     var prot = !!q && protectQueryHit(q);
-    var list;
-    if (q) list = pediaDirect(q);
-    else if (gen) list = PEDIA.filter(function(p){ return pediaGenus(p) === gen; });
-    else list = PEDIA.slice();
+    var list = q ? pediaDirect(q) : PEDIA.slice();
     if (!list.length){
-      return '<div class="empty"><b>찾는 품종이 없어요</b>품종명이나 과/속 이름(에피스시아 · 천남성과), 학명으로 다시 찾아보세요.' +
-        '<button data-act="preset">전체 품종 보기</button><button data-act="psub-open">도감에 새 식물 보태기</button></div>' +
+      return '<div class="empty"><b>찾는 품종이 없어요</b>품종명이나 과/속 이름(에피스시아 · 천남성과), 학명, 초성(ㅇㅍㅅㅅㅇ)으로 다시 찾아보세요.' +
+        '<button data-act="preset">전체 품종 보기</button><button data-act="psub-open">도감에 새 식물 공유하기</button></div>' +
         (prot ? pediaProtectBoxHTML() : '');
     }
     /* 사진이 있는 품종을 먼저, 없는 품종은 뒤로 (사진이 채워지면 자동으로 위로 올라온다) */
@@ -6481,14 +6618,12 @@
     var html = prot ? pediaProtectBoxHTML() : '';
     if (q){
       html += '<div class="pfind"><b>\'' + esc(q) + '\'</b> 검색 결과 <span>' + list.length + '종</span></div>';
-    } else if (gen){
-      html += '<div class="pfind"><b>' + esc(gen) + '</b> <span>' + list.length + '종</span> 사진 있는 품종부터 보여요</div>';
     }
-    if (!q && !gen) html += pediaSubSectionHTML();
+    if (!q) html += pediaSubSectionHTML();
     html += withPhoto.map(pediaCardHTML).join('');
     if (noPhoto.length){
-      if (q || gen){
-        /* 검색·속 필터에서는 사진이 없어도 바로 보여 준다 */
+      if (q){
+        /* 검색에서는 사진이 없어도 바로 보여 준다 */
         html += noPhoto.map(pediaCardHTML).join('');
       } else {
         var open = !!state.pnoph;
@@ -6517,24 +6652,35 @@
   }
 
   function renderPedia(){
-    var isRx = state.pediaTab === 'rx';
-    var head = isRx
-      ? '<div class="pheadtop"><h1>🩺 초록처방전</h1><span class="pcount">' + rxQuestions().length + '건</span></div>' +
-          pediaTabsHTML()
-      : '<div class="pheadtop pheadbook"><h1>🌱 함께 만드는 품종 도감</h1><span class="pcount">' + PEDIA.length + '품종</span></div>' +
+    state.pgenus = '';
+    var tab = state.pediaTab === 'rx' ? 'rx' : (state.pediaTab === 'show' ? 'show' : 'book');
+    var isRx = tab === 'rx', isShow = tab === 'show';
+    var head;
+    if (isRx){
+      head = '<div class="pheadtop"><h1>🩺 초록처방전</h1><span class="pcount">' + rxQuestions().length + '건</span></div>' +
+          pediaTabsHTML();
+    } else if (isShow){
+      head = '<div class="pheadtop"><h1>✨ 식물 자랑</h1><span class="pcount">' + (allShowComments().length + bragList().length) + '개</span></div>' +
+          pediaTabsHTML();
+    } else {
+      head = '<div class="pheadtop pheadbook"><h1>🌱 함께 만드는 품종 도감</h1><span class="pcount">' + PEDIA.length + '품종</span></div>' +
           '<p class="pheadsub">집사들이 사진과 팁을 함께 채워 가는 도감</p>' +
           pediaTabsHTML() +
           '<div class="search">' +
             '<svg class="i"><use href="#i-search"/></svg>' +
-            '<input id="pq" type="search" autocomplete="off" value="' + esc(state.pquery) + '" placeholder="품종명 · 과/속 이름 · 학명으로 검색">' +
-          '</div>' +
-          pediaGenusChipsHTML();
+            '<input id="pq" type="search" autocomplete="off" value="' + esc(state.pquery) + '" placeholder="식물 이름 검색">' +
+          '</div>';
+    }
     $('#main').innerHTML =
       '<header class="feedhead">' + head + '</header>' +
       (isRx
-        ? '<div id="rxWrap">' + levelCardHTML() + rxBarHTML() +
+        ? '<div id="rxWrap">' + levelCardHTML() +
+            (state.rxMine ? '<div class="minebar"><span>🙋 내가 올린 질문만 보고 있어요</span><button data-act="rx-all">전체 질문 보기</button></div>' : '') +
+            rxBarHTML() +
             '<div class="rxlist" id="rxList">' + rxListHTML() + '</div></div>'
-        : '<div class="plist" id="pList">' + pediaListTopHTML() + pediaListHTML() + '</div>');
+        : (isShow
+          ? pediaShowHTML()
+          : '<div class="plist" id="pList">' + pediaListTopHTML() + pediaListHTML() + '</div>'));
   }
 
   function careRow(label, value, cls){
@@ -6706,14 +6852,14 @@
     navSync();
   }
 
-  /* 도감 상세의 사진 보태기 한 줄 — 대표 1 + 추가 3 = 4/4 로 꽉 차면 회색 안내로 막는다 */
+  /* 도감 상세의 사진 공유 한 줄 — 대표 1 + 추가 3 = 4/4 로 꽉 차면 회색 안내로 막는다 */
   function pediaDetailPhotoActionHTML(p){
-    if (!pediaPhotoOf(p)) return '';   /* 사진 없는 품종은 hero 의 '첫 사진 보태기'가 대표 자리를 채운다 */
+    if (!pediaPhotoOf(p)) return '';   /* 사진 없는 품종은 hero 의 '첫 사진 공유하기'가 대표 자리를 채운다 */
     var st = pediaPhotoState(p);
     if (!st.canAdd){
       return '<div class="pphotofull" role="note">도감 사진이 꽉 찼어요 (' + st.count + '/' + PEDIA_PHOTO_MAX + ')</div>';
     }
-    return '<button class="pphotoline" data-act="p-photo" data-id="' + esc(p.id) + '"><span class="pple">📷 이 품종 사진 보태기 · 직접 찍은 실물만</span><span class="ppdr">💧 액비 +5방울</span></button>';
+    return '<button class="pphotoline" data-act="p-photo" data-id="' + esc(p.id) + '"><span class="pple">📷 이 품종 사진 공유하기 · 직접 찍은 실물만</span><span class="ppdr">💧 액비 +5방울</span></button>';
   }
   function renderPediaDetail(){
     var p = pediaById(state.pediaId);
@@ -7648,20 +7794,90 @@
   }
   function rxListHTML(){
     var list = rxQuestions().filter(function(q){
+      if (state.rxMine && q.nick !== MY_NICK) return false;
       return state.rxTab === 'all' || q.tag === state.rxTab;
     });
     if (!list.length){
+      if (state.rxMine) return '<div class="cempty">아직 내가 올린 초록처방전 질문이 없어요. 위에서 고민을 올려 보세요.</div>';
       return '<div class="cempty">' + (state.rxTab === 'all'
         ? '아직 올라온 고민이 없어요. 첫 고민을 올려 보세요.'
         : '이 코너에는 아직 고민이 없어요. 위에서 ' + esc(state.rxTab) + ' 글로 올려 보세요.') + '</div>';
     }
     return list.map(rxCardHTML).join('');
   }
+  /* ---------------- 도감 · 식물 자랑 ----------------
+     내 식물장 [자랑하기] 로 올린 사진·한마디(brag:<plantId>)와
+     도감 댓글로 남긴 자랑·팁·질문을 한곳(도감 → 식물 자랑)에서 함께 본다. */
+  function bragList(){
+    var out = [];
+    LS.keys().forEach(function(k){
+      if (k.indexOf('brag:') !== 0) return;
+      try { var b = JSON.parse(LS.get(k)); if (b && b.plantId && (b.text || b.photo)) out.push(b); } catch(e){}
+    });
+    out.sort(function(a, b){ return (b.at || 0) - (a.at || 0); });
+    return out;
+  }
+  function bragOfPlant(pid){
+    var list = bragList();
+    for (var i = 0; i < list.length; i++) if (list[i].plantId === pid) return list[i];
+    return null;
+  }
+  function bragWhen(ts){
+    var d = Date.now() - (Number(ts) || 0);
+    if (!(d > 60000)) return '방금';
+    if (d < 3600000) return Math.floor(d / 60000) + '분 전';
+    if (d < 86400000) return Math.floor(d / 3600000) + '시간 전';
+    return Math.floor(d / 86400000) + '일 전';
+  }
+  function bragCardHTML(b){
+    var art = b.photo
+      ? '<div class="showphoto"><img src="' + b.photo + '" alt="자랑 사진" draggable="false"></div>'
+      : '<div class="showart ' + esc(b.art || 'art-2') + '">' + artHTML(b.kind || 'round') + '</div>';
+    return '<div class="showcard bragcard">' +
+      '<div class="showhead"><span class="showname">' + esc(b.name || '내 식물') + '</span><span class="ctagb mid">내 식물 자랑</span></div>' +
+      art +
+      '<div class="showtext">' + esc(b.text || '오늘도 잘 자라는 중이에요 🌿') + '</div>' +
+      '<div class="showmeta"><span class="showav" aria-hidden="true">' + avatarInner(b.nick || MY_NICK) + '</span>' +
+        '<span class="showwho">' + esc(b.nick || MY_NICK) + '</span>' +
+        '<span class="showtime">' + esc(bragWhen(b.at)) + '</span>' +
+        '<span class="showlike"><span aria-hidden="true">❤️</span>' + (b.likes || 0) + '</span>' +
+        (b.mine ? '<button class="bragdel" data-act="brag-del" data-id="' + esc(b.plantId) + '">자랑 내리기</button>' : '') +
+      '</div></div>';
+  }
+  function pediaShowListHTML(){
+    var items = allShowComments().map(function(x){ return { kind:'comment', at:(Number(x.c.ts) || 0), x:x }; })
+      .concat(bragList().map(function(b){ return { kind:'brag', at:(Number(b.at) || 0), b:b }; }));
+    items.sort(function(a, b){ return b.at - a.at; });
+    if (state.showMine){
+      items = items.filter(function(it){
+        return it.kind === 'brag' ? (it.b.nick === MY_NICK || it.b.mine) : (it.x.c.nick === MY_NICK);
+      });
+    }
+    if (!items.length){
+      return '<div class="wempty"><b>' + (state.showMine ? '아직 내가 올린 자랑이 없어요' : '아직 자랑 글이 없어요') + '</b>' +
+        '내 식물 → <b>✨ 자랑하기</b>를 누르면 사진과 한마디가 여기에 올라와요.</div>';
+    }
+    return '<div class="showlist" id="gShowList">' + items.map(function(it){
+      return it.kind === 'brag' ? bragCardHTML(it.b) : showCardHTML(it.x);
+    }).join('') + '</div>';
+  }
+  function pediaShowHTML(){
+    var total = allShowComments().length + bragList().length;
+    return '<div class="gshowsec pshowsec" id="gShowSec">' +
+      '<div class="gshowtop">' +
+        '<div class="gshowtx"><p class="gshowlede">' + (state.showMine ? '내가 올린 자랑만 모아 봤어요' : '집사들이 함께 채운 자랑 ' + total + '개') + '</p></div>' +
+        '<button class="gcdone" data-act="show-write"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>자랑 남기기</button>' +
+      '</div>' +
+      (state.showMine ? '<div class="minebar"><span>🙋 ' + esc(MY_NICK) + '님이 쓴 글만 보고 있어요</span><button data-act="show-all">전체 자랑 보기</button></div>' : '') +
+      pediaShowListHTML() +
+    '</div>';
+  }
   function pediaTabsHTML(){
-    var rx = state.pediaTab === 'rx';
-    return '<div class="pseg" role="group" aria-label="도감 코너">' +
-      '<button class="' + (rx ? '' : 'on') + '" data-act="ptab" data-tab="book">📖 도감</button>' +
-      '<button class="' + (rx ? 'on' : '') + '" data-act="ptab" data-tab="rx">🩺 초록처방전</button>' +
+    var cur = state.pediaTab === 'rx' ? 'rx' : (state.pediaTab === 'show' ? 'show' : 'book');
+    return '<div class="pseg pseg3" role="group" aria-label="도감 코너">' +
+      '<button class="' + (cur === 'book' ? 'on' : '') + '" data-act="ptab" data-tab="book">📖 도감</button>' +
+      '<button class="' + (cur === 'show' ? 'on' : '') + '" data-act="ptab" data-tab="show">✨ 식물 자랑</button>' +
+      '<button class="' + (cur === 'rx' ? 'on' : '') + '" data-act="ptab" data-tab="rx">🩺 초록처방전</button>' +
     '</div>';
   }
 
@@ -7671,7 +7887,7 @@
         '<span class="rxav">' + avatarInner(r.nick) + '</span>' +
         '<button class="rxdnick" data-act="profile" data-nick="' + esc(r.nick) + '">' + esc(r.nick) + '</button>' +
         stageBadgeFor(r.nick) +
-        '<span class="rxd">처방</span>' +
+        (r.sample ? '<span class="rxd sample">예시 답변</span>' : '<span class="rxd">처방</span>') +
         '<span class="rxdtime">' + esc(r.time || '') + '</span>' +
       '</div>' +
       '<div class="rxrtxt">' + esc(r.text).replace(/\n/g, '<br>') + '</div>' +
@@ -7771,17 +7987,42 @@
     }
     rxDraft = null;
     closeSheet();
-    if (state.screen === 'garden'){
-      state.gtab = 'rx';
-      state.rxTab = 'all';
-      render();
-    } else {
-      state.screen = 'pedia';
-      state.pediaTab = 'rx';
-      state.rxTab = 'all';
-      render();
-    }
-    toast('고민을 올렸어요 · 처방을 기다려 보세요');
+    state.rxMine = false;
+    state.screen = 'pedia';
+    state.pediaTab = 'rx';
+    state.rxTab = 'all';
+    render();
+    toast('고민을 올렸어요 · 잠시 뒤 예시 답변으로 알려 드릴게요');
+    scheduleRxSampleReply(q);
+  }
+  /* 초록처방전 — 체험판 시연: 새 질문을 올리면 약 2.4초 뒤 '예시 답변'(예시 배지) 1건이 달리고
+     인앱 알림 배너 + 알림함(notif:log) + 🔔 배지 + 처방전 알림음(무음이면 조용히)으로 알려 준다.
+     정식 출시(백엔드 연동) 때는 다른 이용자 답변이 등록되면 같은 알림이 실제 푸시로 가야 한다. */
+  function scheduleRxSampleReply(q){
+    if (!q || !q.id) return;
+    setTimeout(function(){
+      var cur = rxById(q.id);
+      if (!cur) return;
+      var rid = 'a' + Date.now() + 'ex';
+      var r = {
+        id: rid, qid: q.id, nick: '예시 처방 집사', sample: true, time: '방금', ts: Date.now(),
+        text: '예시 답변이에요. 물 주기 전에 겉흙이 마르면 흠뻑 주고, 잎이 물러지면 통풍을 먼저 늘려 주세요. 정식 출시 후에는 이 식물을 키워 본 집사들의 실제 답변이 여기에 달려요.'
+      };
+      LS.set('rx:a:' + q.id + ':' + rid, JSON.stringify(r));
+      if (state.screen === 'rxdetail' && state.rxId === q.id){
+        var list = $('#rxAlist');
+        if (list) list.innerHTML = rxReplyListHTML(cur);
+        var cnt = $('#rxAcount');
+        if (cnt) cnt.textContent = String(rxReplyCount(cur));
+      }
+      var nTitle = '초록처방전에 새 답변이 달렸어요 🩺';
+      var nBody = '\'' + String(q.title || '').slice(0, 26) + '\' · 예시 답변 1개 · 탭해서 확인';
+      notifLogAdd({ id:'nl' + Date.now() + Math.random().toString(36).slice(2, 5), icon:'🩺', kind:'pedia', title:nTitle, body:nBody, rxId:q.id, at:Date.now() });
+      fireNotif({ cat:'pedia', title:nTitle, body:nBody, rxId:q.id });
+      var rec = $('#kwRecentList');
+      if (rec) rec.innerHTML = notifRecentHTML();
+      toast('🩺 초록처방전에 예시 답변이 달렸어요');
+    }, 2400);
   }
   function submitRxReply(){
     var q = rxById(state.rxId);
@@ -8578,7 +8819,7 @@
       if (parts[1]) set[parts[1]] = 1;
     });
     Object.keys(volatileMsgs).forEach(function(id){ set[id] = 1; });
-    return Object.keys(set).filter(function(id){ return !!postById(id); }).sort(function(a, b){
+    return Object.keys(set).sort(function(a, b){
       var ma = msgsFor(a), mb = msgsFor(b);
       return (mb.length ? mb[mb.length - 1].ts : 0) - (ma.length ? ma[ma.length - 1].ts : 0);
     });
@@ -8589,7 +8830,7 @@
   }
 
   /* ---------------- state ---------------- */
-  var state = { screen:'feed', kind:'all', filter:'all', query:'', region:'', onlySale:false, onlyDelivery:false, onlyDirect:false, priceBand:'', sort:'new', rank:null, detailId:null, threadId:null, from:'feed', pquery:'', pfrom:'', pediaId:null, cfilter:'all', ctag:'', hlId:null, pediaTab:'book', rxTab:'all', rxId:null, rxFrom:'pedia', editId:null, gtab:'plants', saleFilter:'all', saleMode:'sell', saleQuery:'', saleSearchOpen:false, salePeriod:'all', saleYear:null, saleMonth:null, stkTray:false, wtab:'wish', pediaMarketPid:null, searchOpen:false };
+  var state = { screen:'feed', kind:'all', filter:'all', query:'', region:'', onlySale:false, onlyDelivery:false, onlyDirect:false, priceBand:'', sort:'new', rank:null, detailId:null, threadId:null, from:'feed', pquery:'', pfrom:'', pediaId:null, cfilter:'all', ctag:'', hlId:null, pediaTab:'book', rxTab:'all', rxId:null, rxFrom:'pedia', editId:null, gtab:'plants', saleFilter:'all', saleMode:'sell', saleQuery:'', saleSearchOpen:false, salePeriod:'all', saleYear:null, saleMonth:null, stkTray:false, wtab:'wish', pediaMarketPid:null, searchOpen:false, chatQuery:'', chatKind:'all', chatPeriod:'', gquery:'', gtags:{}, gsort:'new', showMine:false, rxMine:false };
   var cphoto = null;
 
   /* ---------------- 뒤로가기(안드로이드 시스템 back) 지원 ----------------
@@ -9034,11 +9275,8 @@
         });
         if (!hitAll) return false;
       } else {
-        var hay = (p.title + ' ' + p.desc + ' ' + p.region + ' ' + p.area + ' ' + p.tags.join(' ') + ' ' + p.tags.map(tagLabel).join(' ')).toLowerCase();
-        var qtoks = q.split(/\s+/).filter(function(x){ return !!x; });
-        for (var qi2 = 0; qi2 < qtoks.length; qi2++){
-          if (hay.indexOf(qtoks[qi2]) < 0) return false;
-        }
+        var hay = (p.title + ' ' + p.desc + ' ' + p.region + ' ' + p.area + ' ' + p.tags.join(' ') + ' ' + p.tags.map(tagLabel).join(' '));
+        if (!hqHit(hay, q)) return false;
       }
     }
     return true;
@@ -9315,7 +9553,7 @@
     var out = [];
     for (var i = 0; i < PEDIA.length; i++){
       var p = PEDIA[i];
-      if (String(p.name || '').toLowerCase().indexOf(q) >= 0) out.push(p);
+      if (String(p.name || '').toLowerCase().indexOf(q) >= 0 || (choOnly(q) && choOf(p.name).indexOf(q) >= 0)) out.push(p);
     }
     var hot = {};
     RANK_SEED.forEach(function(r){ hot[r.name] = r.rank; });
@@ -9366,7 +9604,7 @@
     } else {
       h += '<p class="spnone">최근 검색어가 없어요 · 품종 이름이나 동네를 검색해 보세요.</p>';
     }
-    h += '<p class="sphint">예) 에피스시아, 알로카시아, 몬스테라, #해시태그</p>';
+    h += '<p class="sphint">예) 에피스시아, 알로카시아, 몬스테라, #해시태그 · 초성 ㅇㅍㅅㅅㅇ도 돼요</p>';
     h += '</div>';
     return h;
   }
@@ -9774,8 +10012,7 @@
       '<div class="detailbar">' +
         (p.mine
           ? '<div class="dbarseller">' + sellerBarHTML(p) + '</div>'
-          : (far ? '<div class="farnote"><span class="dot"></span>' + esc(p.area) + ' · 다른 동네지만 채팅은 언제든 돼요</div>' : '') +
-            '<div class="barrow">' +
+          : '<div class="barrow">' +
               '<button class="heartbtn' + (liked ? ' on' : '') + '" data-act="like" data-id="' + p.id + '" aria-label="찜">' +
                 '<svg class="i' + (liked ? ' fill' : '') + '"><use href="#i-heart"/></svg>' +
               '</button>' +
@@ -9798,6 +10035,31 @@
     if (lab){ lab.textContent = txt; return; }
     el.textContent = txt;
   }
+  /* ---------------- 식물 자랑하기 시트 (내 식물 카드 [자랑하기]) ---------------- */
+  function bragSheetHTML(plantId){
+    var p = plantById(plantId);
+    if (!p) return '';
+    var b = bragOfPlant(plantId);
+    var thumb = p.photo
+      ? '<span class="bragthumb"><img src="' + p.photo + '" alt=""></span>'
+      : '<span class="bragthumb ' + esc(p.art || 'art-2') + '">' + artHTML(p.kind) + '</span>';
+    return '<div class="sheetback" data-act="sheet-close"></div>' +
+      '<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="bragTitle">' +
+        '<div class="grab"></div>' +
+        '<div class="sheethead"><h2 id="bragTitle">✨ ' + (b ? '식물 자랑 고치기' : '식물 자랑하기') + '</h2>' +
+          '<button class="iconbtn sheetx" data-act="sheet-close" aria-label="닫기"><svg class="i"><use href="#i-close"/></svg></button></div>' +
+        '<p class="sheetlede">사진과 한마디를 <b>도감 → 식물 자랑</b>에 올려 다른 집사들과 나눠요.</p>' +
+        '<div class="bragprev">' + thumb +
+          '<span class="bragmeta"><b>' + esc(p.name) + '</b><span>' + esc(p.spot) + ' · ' + esc(p.size) + '</span></span></div>' +
+        '<div class="descbox"><textarea id="bragText" maxlength="160" placeholder="한마디 (예: 새잎이 활짝 폈어요!)">' + esc(b ? (b.text || '') : '') + '</textarea></div>' +
+        '<p class="bragnote">※ 체험 시안이라 이 기기에만 예시로 저장돼요. 정식 출시 후에는 다른 집사들도 함께 볼 수 있어요.</p>' +
+        '<div class="sheetfoot">' +
+          (b ? '<button class="ghost danger" data-act="brag-remove" data-id="' + esc(p.id) + '">자랑 내리기</button>' : '<button class="ghost" data-act="sheet-close">취소</button>') +
+          '<button class="cta" id="bragSave" data-act="brag-save" data-id="' + esc(p.id) + '">' + (b ? '고치기' : '자랑 올리기') + '</button>' +
+        '</div>' +
+      '</div>';
+  }
+
   function sellerBarHTML(p){
     var ready = basicBumpReady(p);
     var hint = ready
@@ -9815,50 +10077,178 @@
     '<p class="sellerhint">' + esc(hint) + '</p>';
   }
 
+  /* 게시글 삭제 확인 창 — 게시글을 지워도 거래 채팅방은 그대로 남는다는 안내를 함께 보여 준다 */
+  function delPostSheetHTML(p){
+    return '<div class="sheetback" data-act="sheet-close"></div>' +
+      '<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="delTitle">' +
+        '<div class="grab"></div>' +
+        '<div class="sheethead"><h2 id="delTitle">글을 삭제할까요?</h2>' +
+          '<button class="iconbtn sheetx" data-act="sheet-close" aria-label="닫기"><svg class="i"><use href="#i-close"/></svg></button></div>' +
+        '<p class="sheetlede"><b>' + esc(p.title) + '</b> 글을 삭제하면 장터에서 사라져요.</p>' +
+        '<p class="delnote">게시글을 지워도 기존 채팅방은 그대로 남아 구매자와 계속 대화할 수 있어요.</p>' +
+        '<div class="sheetfoot"><button class="ghost" data-act="sheet-close">취소</button>' +
+          '<button class="cta danger" data-act="delpost-go" data-id="' + esc(p.id) + '">삭제하기</button></div>' +
+      '</div>';
+  }
+
   /* ---------------- chat list ---------------- */
-  function renderChats(){
-    var ids = threadIds();
-    var rows = '', shown = 0, hid = {};
-    ids.forEach(function(id){
-      var p = postById(id), m = lastMsg(id);
-      if (!p || !m) return;
-      /* 차단한 집사와의 대화는 목록에서도 감춘다 */
-      var snick = p.seller && p.seller.nick;
-      if (isBlocked(snick)){ hid[snick] = 1; return; }
-      shown++;
-      var thumb = p.photo
-        ? '<div class="thumb ' + p.art + '"><img src="' + p.photo + '" alt=""></div>'
-        : '<div class="thumb ' + p.art + '">' + artHTML(p.kind) + '</div>';
-      var un = threadUnreadCount(id);
-      rows += '<button class="crow' + (un ? ' unread' : '') + '" data-act="thread" data-id="' + p.id + '">' +
-        thumb +
-        '<div class="cinfo">' +
-          '<div class="cnick">' + esc(p.seller.nick) + '</div>' +
-          '<div class="clast">' + esc(m.sticker ? stickerPreview(m.sticker) : m.text) + '</div>' +
-        '</div>' +
-        '<span class="cright">' +
-          '<span class="ctime">' + esc(m.at) + '</span>' +
-          (un ? '<span class="cunread" aria-label="안 읽은 메시지 ' + un + '개">' + (un > 99 ? '99+' : un) + '</span>' : '') +
-        '</span>' +
-      '</button>';
-    });
-
-    if (!shown){
-      rows = ids.length
-        ? '<div class="empty"><svg class="i"><use href="#i-chat"/></svg><b>차단한 집사와의 대화만 있어요</b>' +
-          '차단을 해제하면 다시 보여요.' +
-          '<button data-act="settings-open" data-from="chats">차단한 집사 관리</button></div>'
-        : '<div class="empty"><svg class="i"><use href="#i-chat"/></svg><b>아직 대화가 없어요</b>' +
-          '마음에 드는 식물을 찾으면<br>어느 동네 판매자든 바로 채팅할 수 있어요.' +
-          '<button data-act="feed">장터 둘러보기</button></div>';
+  /* ---------------- 거래 채팅 목록 (구매·판매 · 검색 · 연·월 필터) ----------------
+     채팅을 시작할 때 매물 스냅샷(chatmeta:<id>)을 따로 보관해, 원본 게시글이 삭제돼도
+     채팅방이 목록·상세에서 그대로 유지되고 [삭제된 게시글] 배지가 붙는다. */
+  function chatMetaOf(id){
+    if (!id) return null;
+    try { var m = JSON.parse(LS.get('chatmeta:' + id) || 'null'); return (m && m.id) ? m : null; } catch(e){ return null; }
+  }
+  function chatMetaSave(p){
+    if (!p || !p.id) return null;
+    var m = { id:p.id, title:p.title || '', photo:p.photo || '', art:p.art || 'art-2', kind:p.kind || 'round',
+      price:(p.price == null ? 0 : p.price), deal:dealOf(p), region:p.region || '', area:p.area || '',
+      sellerNick:(p.seller && p.seller.nick) || '', mine:!!p.mine, ts:Date.now() };
+    LS.set('chatmeta:' + p.id, JSON.stringify(m));
+    return m;
+  }
+  function chatMetaEnsure(id){
+    var p = postById(id);
+    var cur = chatMetaOf(id);
+    if (p){
+      if (!cur || cur.title !== (p.title || '') || cur.price !== (p.price == null ? 0 : p.price) ||
+          cur.photo !== (p.photo || '') || cur.region !== (p.region || '') || cur.area !== (p.area || '') ||
+          cur.sellerNick !== ((p.seller && p.seller.nick) || '') || cur.mine !== !!p.mine || cur.deal !== dealOf(p)){
+        cur = chatMetaSave(p);
+      }
+      return cur;
     }
-
-    var hidN = Object.keys(hid).length;
+    return cur;
+  }
+  function chatMetaPost(id){
+    var p = postById(id);
+    if (p) return p;
+    var m = chatMetaOf(id);
+    if (!m) return null;
+    return { id:m.id, title:m.title || '삭제된 게시글', photo:m.photo || '', art:m.art || 'art-2', kind:m.kind || 'round',
+      price:m.price || 0, deal:m.deal || '판매', region:m.region || '', area:m.area || '', tags:[], photos:[],
+      seller:{ nick:m.sellerNick || '판매자' }, mine:!!m.mine, deleted:true, desc:'', ts:0 };
+  }
+  function chatPeriodKey(ts){
+    ts = Number(ts) || 0;
+    if (ts < 100000000000) return '';
+    var d = new Date(ts);
+    return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2);
+  }
+  function chatPeriodLabel(key){
+    var p = String(key || '').split('-');
+    return p[0] + '년 ' + Number(p[1]) + '월';
+  }
+  function chatWhenText(m){
+    if (!m) return '';
+    var ts = Number(m.ts) || 0;
+    if (ts < 100000000000) return hhmmText(m.at);
+    var d = new Date(ts), n = new Date();
+    if (d.getFullYear() === n.getFullYear() && d.getMonth() === n.getMonth() && d.getDate() === n.getDate()) return hhmmText(m.at);
+    return String(d.getFullYear()).slice(-2) + '.' + ('0' + (d.getMonth() + 1)).slice(-2) + '.' + ('0' + d.getDate()).slice(-2);
+  }
+  function chatEntries(){
+    var out = [];
+    threadIds().forEach(function(id){
+      var p = chatMetaPost(id), m = lastMsg(id);
+      if (!p || !m) return;
+      var snick = (p.seller && p.seller.nick) || '';
+      if (isBlocked(snick)){ out.push({ id:id, blocked:snick || '차단' }); return; }
+      var all = msgsFor(id).map(function(x){ return x.sticker ? stickerPreview(x.sticker) : (x.text || ''); }).join(' ');
+      out.push({ id:id, p:p, m:m, snick:snick, kind:(p.mine ? 'sell' : 'buy'), period:chatPeriodKey(m.ts),
+        hay:[p.title || '', snick, p.region || '', p.area || '', all].join(' ') });
+    });
+    return out;
+  }
+  function chatFiltered(entries){
+    var q = String(state.chatQuery || '').trim();
+    var kind = state.chatKind || 'all';
+    var per = state.chatPeriod || '';
+    return entries.filter(function(e){
+      if (e.blocked) return false;
+      if (kind !== 'all' && e.kind !== kind) return false;
+      if (per && e.period !== per) return false;
+      if (q && !hqHit(e.hay, q)) return false;
+      return true;
+    });
+  }
+  function chatChipsHTML(entries){
+    var kind = state.chatKind || 'all';
+    var per = state.chatPeriod || '';
+    var pers = [], seen = {};
+    entries.forEach(function(e){ if (e.period && !seen[e.period]){ seen[e.period] = 1; pers.push(e.period); } });
+    pers.sort(function(a, b){ return a < b ? 1 : (a > b ? -1 : 0); });
+    var h = '<button class="chchip' + (kind === 'all' ? ' on' : '') + '" data-act="chat-kind" data-k="all" aria-pressed="' + (kind === 'all') + '">전체</button>' +
+      '<button class="chchip' + (kind === 'buy' ? ' on' : '') + '" data-act="chat-kind" data-k="buy" aria-pressed="' + (kind === 'buy') + '">구매</button>' +
+      '<button class="chchip' + (kind === 'sell' ? ' on' : '') + '" data-act="chat-kind" data-k="sell" aria-pressed="' + (kind === 'sell') + '">판매</button>' +
+      '<span class="chsep" aria-hidden="true"></span>' +
+      '<button class="chchip' + (!per ? ' on' : '') + '" data-act="chat-period" data-k="" aria-pressed="' + (!per) + '">전체 기간</button>';
+    pers.forEach(function(k){
+      h += '<button class="chchip' + (per === k ? ' on' : '') + '" data-act="chat-period" data-k="' + esc(k) + '" aria-pressed="' + (per === k) + '">' + esc(chatPeriodLabel(k)) + '</button>';
+    });
+    return h;
+  }
+  function chatListAreaHTML(){
+    var entries = chatEntries();
+    var filtered = chatFiltered(entries);
+    var hidSeen = {}, hidN = 0;
+    entries.forEach(function(e){ if (e.blocked && !hidSeen[e.blocked]){ hidSeen[e.blocked] = 1; hidN++; } });
+    var total = entries.length - entries.filter(function(e){ return !!e.blocked; }).length;
+    var cond = !!String(state.chatQuery || '').trim() || (state.chatKind && state.chatKind !== 'all') || !!state.chatPeriod;
+    var rows;
+    if (!entries.length){
+      rows = '<div class="empty"><svg class="i"><use href="#i-chat"/></svg><b>아직 대화가 없어요</b>마음에 드는 식물을 찾으면<br>어느 동네 판매자든 바로 채팅할 수 있어요.<button data-act="feed">장터 둘러보기</button></div>';
+    } else if (!filtered.length){
+      rows = cond
+        ? '<div class="empty" id="chatEmpty"><b>조건에 맞는 대화가 없어요</b>검색어나 기간·구분을 바꿔 보세요.<button data-act="chat-reset">검색·필터 초기화</button></div>'
+        : (total ? '<div class="empty"><b>조건에 맞는 대화가 없어요</b>검색어나 기간·구분을 바꿔 보세요.<button data-act="chat-reset">검색·필터 초기화</button></div>'
+          : '<div class="empty"><svg class="i"><use href="#i-chat"/></svg><b>차단한 집사와의 대화만 있어요</b>차단을 해제하면 다시 보여요.<button data-act="settings-open" data-from="chats">차단한 집사 관리</button></div>');
+    } else {
+      rows = filtered.map(function(e){
+        var p = e.p, id = e.id;
+        var thumb = p.photo
+          ? '<div class="thumb ' + (p.art || 'art-2') + '"><img src="' + p.photo + '" alt=""></div>'
+          : '<div class="thumb ' + (p.art || 'art-2') + '">' + artHTML(p.kind || 'round') + '</div>';
+        var un = threadUnreadCount(id);
+        var kcls = e.kind === 'sell' ? 'sell' : 'buy';
+        var ktxt = e.kind === 'sell' ? '판매' : '구매';
+        return '<button class="crow' + (un ? ' unread' : '') + '" data-act="thread" data-id="' + esc(id) + '">' +
+          thumb +
+          '<div class="cinfo">' +
+            '<div class="ctop"><span class="cnick">' + esc(e.snick) + '</span>' +
+              '<span class="ckind ' + kcls + '">' + ktxt + '</span>' +
+              (p.deleted ? '<span class="cdel">삭제된 게시글</span>' : '') + '</div>' +
+            '<div class="cplant">' + esc((p.region ? p.region + ' · ' : '') + (p.title || '')) + '</div>' +
+            '<div class="clast">' + esc(e.m.sticker ? stickerPreview(e.m.sticker) : e.m.text) + '</div>' +
+          '</div>' +
+          '<span class="cright">' +
+            '<span class="ctime">' + esc(chatWhenText(e.m)) + '</span>' +
+            (un ? '<span class="cunread" aria-label="안 읽은 메시지 ' + un + '개">' + (un > 99 ? '99+' : un) + '</span>' : '') +
+          '</span>' +
+        '</button>';
+      }).join('');
+    }
+    return { rows:rows, hidN:hidN, entries:entries };
+  }
+  function refreshChatList(){
+    var area = chatListAreaHTML();
+    var chips = $('#chatChips');
+    if (chips) chips.innerHTML = chatChipsHTML(area.entries);
+    var list = $('#chatList');
+    if (list) list.innerHTML = area.rows;
+  }
+  function renderChats(){
+    var area = chatListAreaHTML();
     $('#main').innerHTML =
-      '<header class="pagehead phrow"><h1>채팅</h1><span class="sampletag">예시 데이터</span></header>' +
+      '<header class="pagehead phrow"><h1>거래 채팅</h1><span class="sampletag">예시 데이터</span></header>' +
+      '<div class="chsearch"><div class="search">' +
+        '<svg class="i" aria-hidden="true"><use href="#i-search"/></svg>' +
+        '<input id="chatQ" type="search" autocomplete="off" enterkeyhint="search" value="' + esc(state.chatQuery || '') + '" placeholder="식물명·닉네임·지역·메시지 검색">' +
+      '</div></div>' +
+      '<div class="chchips" id="chatChips" role="group" aria-label="거래 채팅 거르기">' + chatChipsHTML(area.entries) + '</div>' +
       '<div class="banner"><svg class="i"><use href="#i-chat"/></svg><span>지역 제한 없이 전국 식집사와 바로 대화해요. 부산·제주 판매자에게도 물어보세요.</span></div>' +
-      (hidN ? '<div class="chathide">🚫 차단한 집사 ' + hidN + '명과의 대화는 숨겼어요 · <button data-act="settings-open" data-from="chats">차단 관리</button></div>' : '') +
-      '<div class="chatlist">' + rows + '</div>';
+      (area.hidN ? '<div class="chathide">🚫 차단한 집사 ' + area.hidN + '명과의 대화는 숨겼어요 · <button data-act="settings-open" data-from="chats">차단 관리</button></div>' : '') +
+      '<div class="chatlist" id="chatList">' + area.rows + '</div>';
   }
 
 /* ---------------- 아기 상추 이모티콘 27종 (2D 손그림) ----------------
@@ -10062,7 +10452,7 @@ function stickerTrayHTML(){
   function threadUnreadTotal(){
     var total = 0;
     threadIds().forEach(function(id){
-      var p = postById(id);
+      var p = chatMetaPost(id);
       if (!p) return;
       if (isBlocked(p.seller && p.seller.nick)) return;
       total += threadUnreadCount(id);
@@ -10668,8 +11058,9 @@ function stickerTrayHTML(){
   }
 
   function renderThread(){
-    var p = postById(state.threadId);
+    var p = chatMetaPost(state.threadId);
     if (!p){ state.screen = 'chats'; return render(); }
+    chatMetaEnsure(p.id);
     speechReset();
     markThreadSeen(p.id);
     var msgs = msgsFor(p.id);
@@ -10702,22 +11093,31 @@ function stickerTrayHTML(){
     var thumb = p.photo
       ? '<div class="thumb ' + p.art + '"><img src="' + p.photo + '" alt=""></div>'
       : '<div class="thumb ' + p.art + '">' + artHTML(p.kind) + '</div>';
+    var strip = p.deleted
+      ? '<div class="lstrip deleted"><span class="lsdel">삭제된 게시글</span>' + thumb +
+          '<div class="lsinfo"><div class="lstitle"><span class="lstxt">' + esc(p.title || '') + '</span></div>' +
+          '<div class="lsprice">' + esc(dealPriceText(p)) + (p.area ? ' · ' + esc(p.area) : '') + ' · 삭제돼도 대화는 그대로 이어져요</div></div>' +
+        '</div>'
+      : '<button class="lstrip" data-act="open" data-id="' + p.id + '">' + thumb +
+          '<div class="lsinfo"><div class="lstitle">' + esc(p.title) + '</div>' +
+          '<div class="lsprice">' + esc(dealPriceText(p)) + ' · ' + esc(p.area) + '</div></div>' +
+        '</button>';
     $('#main').innerHTML =
       '<div class="thread">' +
         '<header class="subhead">' +
           '<button class="iconbtn" data-act="tback" aria-label="뒤로"><svg class="i"><use href="#i-back"/></svg></button>' +
           '<span class="subtitle">' + esc(p.seller.nick) + '</span><span class="spacer"></span>' +
           (p.mine ? '' : '<button class="thrreport" data-act="report" data-nick="' + esc(p.seller.nick) + '" aria-label="' + esc(p.seller.nick) + ' 신고 · 차단">🚨</button>' +
-            '<button class="revtopbtn" data-act="rev-open" data-id="' + p.id + '">후기 남기기</button>') +
+            (p.deleted ? '' : '<button class="revtopbtn" data-act="rev-open" data-id="' + p.id + '">후기 남기기</button>')) +
         '</header>' +
-        '<button class="lstrip" data-act="open" data-id="' + p.id + '">' + thumb +
-          '<div class="lsinfo"><div class="lstitle">' + esc(p.title) + '</div>' +
-          '<div class="lsprice">' + esc(dealPriceText(p)) + ' · ' + esc(p.area) + '</div></div>' +
-        '</button>' +
-        (isSupply(p) ? '' : shipBarHTML(p)) +
-        dealThreadTopHTML(p) +
-        '<p class="chsafe" id="chsafe" role="note"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg><span>전번·계좌·주소 같은 개인정보는 거래 확정 후에만 나누고, 거래가 끝나면 삭제해 주세요.</span></p>' +
-        '<div class="messages" id="msgs">' + body + '</div>' +
+        strip +
+        '<div class="messages" id="msgs">' +
+          '<div class="chattop">' +
+            (p.deleted ? '' : (isSupply(p) ? '' : shipBarHTML(p)) + dealThreadTopHTML(p)) +
+            '<p class="chsafe" id="chsafe" role="note"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg><span>전번·계좌·주소 같은 개인정보는 거래 확정 후에만 나누고, 거래가 끝나면 삭제해 주세요.</span></p>' +
+          '</div>' +
+          body +
+        '</div>' +
         '<div class="stktray" id="stkTray"' + (state.stkTray ? '' : ' hidden') + '>' + stickerTrayHTML() + '</div>' +
         '<div class="chatsug" id="chatSuggest" role="group" aria-label="빠른 문구 추천" hidden></div>' +
         '<div class="composer">' +
@@ -10791,7 +11191,7 @@ function stickerTrayHTML(){
     var text = (raw || '').trim();
     if (!text) return;
     var id = state.threadId;
-    var p = postById(id);
+    var p = chatMetaPost(id);
     if (!p) return;
     var empty = $('#msgs .empty');
     if (empty) empty.parentNode.removeChild(empty);
@@ -10860,7 +11260,7 @@ function stickerTrayHTML(){
   }
   function sendSticker(sid){
     var id = state.threadId;
-    var p = postById(id), st = stickerById(sid);
+    var p = chatMetaPost(id), st = stickerById(sid);
     if (!p || !st) return;
     var empty = $('#msgs .empty');
     if (empty) empty.parentNode.removeChild(empty);
@@ -10868,6 +11268,13 @@ function stickerTrayHTML(){
     var mine = { who:'me', sticker:sid, at:nowHHMM(), ts:Date.now() };
     saveMsg(id, mine);
     appendBubble(mine);
+    /* 전송하자마자 이모티콘 트레이를 닫아 내 스티커와 답장이 바로 보이게 */
+    state.stkTray = false;
+    var stkTrayEl = $('#stkTray');
+    if (stkTrayEl) stkTrayEl.setAttribute('hidden', '');
+    var stkBtnEl = $('.stkbtn');
+    if (stkBtnEl) stkBtnEl.setAttribute('aria-expanded', 'false');
+    chatSuggestRender('');
     scrollBottom(true);
     setTimeout(function(){ markThreadRead(id); }, 650);
 
@@ -11845,9 +12252,10 @@ function stickerTrayHTML(){
         }).join('') +
       '</div>';
     /* 금·토·일 발송 주의 — 택배사 토요일 배송 여부·주말 물류에 따라 월요일 수령이 될 수 있다 */
+    /* 발송 요일 안내 — 결론(월~목 권장)을 먼저, 이유는 다음 줄에 */
     var wkNote = '<p class="shipwknote">' +
-        '<span><b>금요일 발송</b>은 택배사(우체국 등 토요일 배송 여부)에 따라 월요일까지 걸릴 수 있어, 금요일 발송 시 꼭 구매자와 협의해 주세요.</span>' +
-        '<span><b>토·일 발송</b>은 주말에 묶여 월요일 수령이 될 수 있어요 · 월~목 발송을 권장해요.</span>' +
+        '<span class="shipwklead"><b>월~목 발송을 권장해요.</b></span>' +
+        '<span>금·토·일은 주말에 묶여 월요일에 도착할 수 있어요. 부득이하면 구매자와 먼저 상의해 주세요. (택배사별 토요일 배송 여부가 달라요.)</span>' +
       '</p>';
     var sameTown = plan.from.key === plan.to.key;
     var sameNote = sameTown
@@ -12184,6 +12592,7 @@ function stickerTrayHTML(){
   }
 
   function goThread(id){
+    chatMetaEnsure(id);
     state.threadId = id;
     state.screen = 'thread';
     render();
@@ -12236,7 +12645,7 @@ function stickerTrayHTML(){
   ];
 
   var SUPPLIES = [
-    { id:'s1', emoji:'🧴', name:'에스라이트 소립 2L', price:5900, why:'에피스시아 복토·잎 무름 예방',
+    { id:'s1', emoji:'🪨', name:'에스라이트 소립 2L', price:5900, why:'에피스시아 복토·잎 무름 예방',
       body:'잎에 물이 닿아도 마름이 적은 소립 배합토예요. 잎이 무성한 에피스시아의 복토용으로 맞아요.', kw:['에피스시아', '스킨답서스'] },
     { id:'s2', emoji:'💧', name:'인산 강화 액체비료', price:8500, why:'블루닐 개화·발색 관리',
       body:'인산 비중을 높인 액비라 겨울에도 발색과 꽃대에 도움을 줘요. 2000배로 묽게 주 1회가 적당해요.', kw:['에피스시아'] },
@@ -12495,9 +12904,12 @@ function stickerTrayHTML(){
       '</div>' +
       '<div class="gcare" role="group" aria-label="' + esc(p.name) + ' 케어 기록">' + care + '</div>' +
       careInsightHTML(p) +
-      '<button class="glog" data-act="gp-logs" data-id="' + esc(p.id) + '" aria-label="' + esc(p.name) + ' 누적 관리 일지 보기">📋 누적 관리 일지' +
-        (cnt ? '<b>' + cnt + '건</b>' : '<span class="gk">아직 없음</span>') +
-        '<svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></button>' +
+      '<div class="gcardfoot">' +
+        '<button class="glog" data-act="gp-logs" data-id="' + esc(p.id) + '" aria-label="' + esc(p.name) + ' 누적 관리 일지 보기">📋 누적 관리 일지' +
+          (cnt ? '<b>' + cnt + '건</b>' : '<span class="gk">아직 없음</span>') +
+          '<svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></button>' +
+        '<button class="gbrag' + (bragOfPlant(p.id) ? ' on' : '') + '" data-act="gp-brag" data-id="' + esc(p.id) + '" aria-pressed="' + (bragOfPlant(p.id) ? 'true' : 'false') + '" aria-label="' + esc(p.name) + (bragOfPlant(p.id) ? ' 자랑 중' : ' 자랑하기') + '">' + (bragOfPlant(p.id) ? '✨ 자랑 중' : '✨ 자랑하기') + '</button>' +
+      '</div>' +
     '</div>';
   }
 
@@ -14099,7 +14511,7 @@ var STAGE_PAL = {
     }).join('') + '</div>';
   }
   function gardenFootHTML(){
-    return '<p class="gnote">※ 케어 기록과 공개 설정은 이 기기에 저장되고, 용품 추천은 정보 제공용 제휴 시안이에요.</p>' +
+    return '<p class="gnote">※ 정식 출시 후 외부 쇼핑몰·제휴 링크로 연결될 예정이에요 (현재는 예시 가격·시안). 케어 기록과 공개 설정은 이 기기에 저장돼요.</p>' +
       '<div class="twfootlink">' +
         '<button class="twlink" data-act="terms-open"><svg class="i"><use href="#i-book"/></svg>이용약관 · 개인정보</button>' +
         '<span class="twlinkstat" id="twStat">' + esc(termsStatText()) + '</span>' +
@@ -14298,6 +14710,106 @@ var STAGE_PAL = {
     navPop('gdrawer');
   }
 
+  /* ---------------- 내 식물 관리 · 검색 + 스마트 조건 필터 ----------------
+     검색어(이름·위치·크기·메모 + 초성)와 조건 칩(관리 기록 · 크기 · 위치)을 함께 걸어
+     100그루가 넘어도 바로 찾는다. sort: 최신순 · 물 오래된 순 · 이름순 */
+  function gardenCondOn(){
+    if (String(state.gquery || '').trim()) return true;
+    var f = state.gtags || {};
+    return !!(f.water || f.fert || f.treat || f.repot || f.size || f.spot || (state.gsort && state.gsort !== 'new'));
+  }
+  function gardenHay(p){
+    var out = [p.name || '', p.spot || '', p.size || '', p.origin || ''];
+    careLogsOf(p).forEach(function(l){ out.push(l.detail || '', l.note || ''); });
+    return out.join(' ');
+  }
+  function gardenFiltered(list){
+    var q = String(state.gquery || '').trim();
+    var f = state.gtags || {};
+    var out = list.filter(function(p){
+      if (q && !hqHit(gardenHay(p), q)) return false;
+      if (f.water && !logsOfType(p, 'water').length) return false;
+      if (f.fert && !logsOfType(p, 'fert').length) return false;
+      if (f.treat && !logsOfType(p, 'treat').length) return false;
+      if (f.repot && !logsOfType(p, 'repot').length) return false;
+      if (f.size && p.size !== f.size) return false;
+      if (f.spot && p.spot !== f.spot) return false;
+      return true;
+    });
+    var sort = state.gsort || 'new';
+    if (sort === 'water'){
+      out = out.slice().sort(function(a, b){
+        var la = lastCareOf(a, 'water'), lb = lastCareOf(b, 'water');
+        var da = la ? la.date : '0000-00-00', db = lb ? lb.date : '0000-00-00';
+        /* 물 준 지 오래된 식물이 먼저 · 기록이 없는 식물은 맨 앞 */
+        if (da === db) return 0;
+        return da < db ? -1 : 1;
+      });
+    } else if (sort === 'name'){
+      out = out.slice().sort(function(a, b){ return String(a.name || '').localeCompare(String(b.name || ''), 'ko'); });
+    }
+    return out;
+  }
+  function gardenChipHTML(act, k, label, on){
+    return '<button class="gchip' + (on ? ' on' : '') + '" data-act="' + act + '" data-k="' + esc(k) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(label) + '</button>';
+  }
+  function gardenSpots(list){
+    var seen = {}, out = [];
+    list.forEach(function(p){ if (p.spot && !seen[p.spot]){ seen[p.spot] = 1; out.push(p.spot); } });
+    return out;
+  }
+  function gardenChipsHTML(list){
+    var f = state.gtags || {};
+    var sort = state.gsort || 'new';
+    var careRow = '<div class="gchiprow" role="group" aria-label="관리 기록으로 거르기">' +
+      gardenChipHTML('gq-care', '', '전체 관리', !(f.water || f.fert || f.treat || f.repot)) +
+      gardenChipHTML('gq-care', 'water', '💧 물 준 식물', !!f.water) +
+      gardenChipHTML('gq-care', 'fert', '🧪 비료 준 식물', !!f.fert) +
+      gardenChipHTML('gq-care', 'treat', '🛡️ 해충·방제', !!f.treat) +
+      gardenChipHTML('gq-care', 'repot', '🪴 분갈이', !!f.repot) +
+    '</div>';
+    var sizeRow = '<div class="gchiprow" role="group" aria-label="크기와 위치로 거르기">' +
+      GARDEN_SIZES.map(function(sz){ return gardenChipHTML('gq-size', sz, sz, f.size === sz); }).join('') +
+      gardenSpots(list).map(function(sp){ return gardenChipHTML('gq-spot', sp, '📍 ' + sp, f.spot === sp); }).join('') +
+    '</div>';
+    var sortRow = '<div class="gsortrow" role="group" aria-label="정렬">' +
+      '<span class="gsortlab">정렬</span>' +
+      '<button class="gsortb' + (sort === 'new' ? ' on' : '') + '" data-act="gq-sort" data-k="new" aria-pressed="' + (sort === 'new') + '">최신순</button>' +
+      '<button class="gsortb' + (sort === 'water' ? ' on' : '') + '" data-act="gq-sort" data-k="water" aria-pressed="' + (sort === 'water') + '">물 오래된 순</button>' +
+      '<button class="gsortb' + (sort === 'name' ? ' on' : '') + '" data-act="gq-sort" data-k="name" aria-pressed="' + (sort === 'name') + '">이름순</button>' +
+    '</div>';
+    return careRow + sizeRow + sortRow;
+  }
+  function gardenSmartHTML(list){
+    return '<div class="gsmart" id="gSmart">' +
+      '<div class="search">' +
+        '<svg class="i" aria-hidden="true"><use href="#i-search"/></svg>' +
+        '<input id="gq" type="search" autocomplete="off" enterkeyhint="search" value="' + esc(state.gquery || '') + '" placeholder="이름·위치·메모 검색 (초성)">' +
+      '</div>' +
+      '<div id="gChips">' + gardenChipsHTML(list) + '</div>' +
+    '</div>';
+  }
+  function gardenResultHTML(list){
+    var shown = gardenFiltered(list);
+    var cond = gardenCondOn();
+    var hasCond = !!(String(state.gquery || '').trim() || (state.gtags && Object.keys(state.gtags).some(function(k){ return !!state.gtags[k]; })));
+    if (!shown.length){
+      return gardenNudgeHTML(list) + '<div class="empty" id="gEmpty"><b>' + (list.length ? '조건에 맞는 식물이 없어요' : '아직 담은 식물이 없어요') + '</b>' +
+        (list.length ? '검색어나 조건을 바꿔 보세요.' : '키우는 식물을 담으면 물·비료·분갈이·방제를 날짜별로 관리할 수 있어요.') +
+        (hasCond ? '<button data-act="gq-reset">필터 초기화</button>' : '<button data-act="gp-add">식물 추가</button>') + '</div>';
+    }
+    return gardenNudgeHTML(list) +
+      (cond ? '<div class="gcount" id="gCount">조건에 맞는 식물 <b>' + shown.length + '</b>그루' + (shown.length !== list.length ? ' / 전체 ' + list.length + '그루' : '') + '</div>' : '') +
+      plantListHTML(shown);
+  }
+  function refreshGardenSmart(){
+    var list = myPlants();
+    var chips = $('#gChips');
+    if (chips) chips.innerHTML = gardenChipsHTML(list);
+    var res = $('#gPlantResult');
+    if (res) res.innerHTML = gardenResultHTML(list);
+  }
+
   function renderMyGarden(){
     var list = myPlants();
     var tab = state.gtab || 'plants';
@@ -14305,9 +14817,9 @@ var STAGE_PAL = {
     if (tab === 'sale') body = gardenSubHeadHTML('내 판매글') + mySalesSectionHTML();
     else if (tab === 'wish') body = gardenSubHeadHTML('관심 목록') + wishSectionHTML();
     else if (tab === 'recent') body = gardenSubHeadHTML('최근 본 식물') + recentSectionHTML();
-    else if (tab === 'show') body = gardenShowHTML();
-    else if (tab === 'rx') body = gardenRxHTML();
-    else body = gardenNudgeHTML(list) + plantListHTML(list) + recentStripHTML() + activitySectionHTML() + supplySectionHTML(list);
+    else body = gardenSmartHTML(list) +
+      '<div id="gPlantResult">' + gardenResultHTML(list) + '</div>' +
+      recentStripHTML() + activitySectionHTML() + supplySectionHTML(list);
     $('#main').innerHTML =
       '<header class="feedhead">' +
         '<div class="gheadtop">' +
@@ -14315,13 +14827,13 @@ var STAGE_PAL = {
           '<h1>내 식물장</h1><span class="sampletag">예시 데이터</span><span class="spacer"></span>' +
           '<button class="gadd" data-act="gp-add"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>식물 추가</button>' +
         '</div>' +
-        gardenMainBarHTML() +
       '</header>' +
       '<div class="garden">' + body + gardenFootHTML() + '</div>';
   }
 
   function refreshPlantCard(p){
     if (!p) return;
+    if ($('#gSmart') && gardenCondOn()){ refreshGardenSmart(); return; }
     var card = $('.gcard[data-pid="' + p.id + '"]');
     if (card && 'outerHTML' in card) card.outerHTML = plantCardHTML(p);
     var nudge = $('#gNudge');
@@ -15074,7 +15586,7 @@ var STAGE_PAL = {
     { key:'priv', kind:'필수', label:'개인정보 수집 및 이용 동의', body:[{ h:'받는 정보', p:'닉네임, 동네(시·구), 올린 글과 사진, 접속한 기기 정보. 실제 서비스에서 판매자로 활동할 때는 신원 확인을 위한 전화번호·이메일을 함께 받아요.' }, { h:'쓰는 목적', p:'동네 장터 연결, 채팅, 거래 후기와 성장 점수, 문의 응대' }, { h:'보관 기간', p:'탈퇴하면 바로 파기해요. 다만 계약·분쟁 기록은 전자상거래법에 따라 5년 보관해요. 거래완료 후 8개월이 지난 게시글의 원본 추가 사진은 서버 저장 공간 관리를 위해 대표 썸네일 1장과 글 정보만 남기고 자동으로 정리해요.' }, { h:'동의를 거부하면', p:'동의를 거부할 수 있지만, 이 경우 흔한식물을 시작할 수 없어요.' }] },
     { key:'age', kind:'필수', label:'만 14세 이상입니다', body:null },
     { key:'mkt', kind:'선택', label:'맞춤 식물 용품 · 이벤트 알림 수신 동의', body:[{ h:'무엇을 보내나요', p:'맞춤 식물 용품 추천, 계절 관리 알림, 이벤트 소식' }, { h:'어떻게 끄나요', p:'내 식물 > 이용약관 · 개인정보에서 언제든 끌 수 있어요. 끄면 거래·채팅 알림만 와요.' }, { h:'지켜 드리는 것', p:'밤 9시부터 아침 8시 사이에는 광고성 정보를 보내지 않아요. 동의하지 않아도 모든 기능을 똑같이 쓸 수 있어요.' }] },
-    { key:'photo', kind:'선택', label:'도감 사진 제공 동의', tail:' (촬영자 닉네임 출처 표시)', body:[{ h:'무엇에 쓰나요', p:'회원이 동의한 모주·식물 사진을 흔한식물 도감에 게시할 수 있어요. 게시할 때는 촬영자 닉네임을 출처로 사진 옆에 함께 표시해요.' }, { h:'대표 사진으로 쓰여요', p:'동의한 사진은 도감 갤러리 또는 품종 대표 사진으로 닉네임 출처와 함께 활용될 수 있어요. 글을 올릴 때 체크하면 별도 연락 없이 등록되고, 대표 사진으로 선정되면 🎉 알림으로 알려 드려요.' }, { h:'쌓이는 비료', p:'도감에 사진을 보태면 💧 액비 5방울이 쌓여요.' }, { h:'원치 않으면', p:'동의하지 않아도 판매·채팅·도감 보기 등 모든 기능을 똑같이 쓸 수 있어요. 내 식물 > 이용약관 · 개인정보에서 언제든 철회할 수 있고, 철회하면 그 후에 올린 사진은 도감에 싣지 않아요.' }, { h:'지켜 드리는 것', p:'사진은 흔한식물 앱 안의 도감과 제공 사진 영역에서만 보여 주고, 다른 곳에 팔거나 넘기지 않아요. 도감에 실린 사진은 무단 저장·재사용을 막도록 안내하고, 도용이 확인되면 바로 내려요.' }] }
+    { key:'photo', kind:'선택', label:'도감 사진 제공 동의', tail:' (촬영자 닉네임 출처 표시)', body:[{ h:'무엇에 쓰나요', p:'회원이 동의한 모주·식물 사진을 흔한식물 도감에 게시할 수 있어요. 게시할 때는 촬영자 닉네임을 출처로 사진 옆에 함께 표시해요.' }, { h:'대표 사진으로 쓰여요', p:'동의한 사진은 도감 갤러리 또는 품종 대표 사진으로 닉네임 출처와 함께 활용될 수 있어요. 글을 올릴 때 체크하면 별도 연락 없이 등록되고, 대표 사진으로 선정되면 🎉 알림으로 알려 드려요.' }, { h:'쌓이는 비료', p:'도감에 사진을 공유하면 💧 액비 5방울이 쌓여요.' }, { h:'원치 않으면', p:'동의하지 않아도 판매·채팅·도감 보기 등 모든 기능을 똑같이 쓸 수 있어요. 내 식물 > 이용약관 · 개인정보에서 언제든 철회할 수 있고, 철회하면 그 후에 올린 사진은 도감에 싣지 않아요.' }, { h:'지켜 드리는 것', p:'사진은 흔한식물 앱 안의 도감과 제공 사진 영역에서만 보여 주고, 다른 곳에 팔거나 넘기지 않아요. 도감에 실린 사진은 무단 저장·재사용을 막도록 안내하고, 도용이 확인되면 바로 내려요.' }] }
   ];
   var TERMS_ART = '<svg viewBox="0 0 64 64" fill="none" aria-hidden="true">' +
     '<path d="M32 51V33" stroke="#3E8E46" stroke-width="2.6" stroke-linecap="round"/>' +
@@ -15404,6 +15916,7 @@ var STAGE_PAL = {
         myGroupHTML('나의 거래',
           myRowHTML('my-go', 'g1', '판매 내역', '', ' data-g="sale" data-mode="sell"') +
           myRowHTML('my-go', 'g1', '구매 내역', '', ' data-g="sale" data-mode="buy"') +
+          myRowHTML('my-go', 'g1', '거래 채팅', '', ' data-g="chats"') +
           myRowHTML('my-go', 'g1', '식물 장부', '<span class="mybadge">비공개</span>', ' data-g="sale" data-mode="net"')
         ) +
         myGroupHTML('나의 관심',
@@ -15761,7 +16274,8 @@ var STAGE_PAL = {
       title: t.title || ('\'' + kw + '\' 키워드에 맞는 새 글이 올라왔어요! 🌱'),
       body: t.body || '지금 막 올라온 글을 장터에서 확인해 보세요',
       pid: t.pid || '',
-      dealId: t.dealId || ''
+      dealId: t.dealId || '',
+      rxId: t.rxId || ''
     });
   }
 
@@ -15794,8 +16308,12 @@ var STAGE_PAL = {
         '<span class="nlic" aria-hidden="true">' + (n.icon || '🔔') + '</span>' +
         '<span class="nltx"><b>' + esc(n.title || '') + '</b><span>' + esc(n.body || '') + '</span></span>' +
         '<span class="nlwhen">' + esc(notifAgo(n.at)) + '</span>';
-      if (n.dealId && postById(n.dealId)){
+      if (n.dealId && chatMetaPost(n.dealId)){
         return '<button type="button" class="nlrow nlgo" data-act="notif-deal" data-id="' + esc(n.dealId) + '" aria-label="' + esc((n.title || '직거래 약속 알림') + ' · 채팅방으로 이동') + '">' +
+          inner + '<span class="nlchev" aria-hidden="true">›</span></button>';
+      }
+      if (n.rxId && rxById(n.rxId)){
+        return '<button type="button" class="nlrow nlgo" data-act="notif-rx" data-id="' + esc(n.rxId) + '" aria-label="' + esc((n.title || '초록처방전 새 답변') + ' · 질문으로 이동') + '">' +
           inner + '<span class="nlchev" aria-hidden="true">›</span></button>';
       }
       return '<div class="nlrow">' + inner + '</div>';
@@ -15896,7 +16414,9 @@ var STAGE_PAL = {
             '택배는 판매자가 예약하고 <b>송장번호를 채팅방에</b> 공유해요.',
             '<b>당사자 자율 거래</b> — 단순 변심 반품은 어렵지만, 문제가 생기면 서로 배려하며 대화로 풀어요.',
             '흔한식물은 <b>통신판매중개자</b>이며 통신판매의 당사자가 아니므로 상품·거래 정보 및 거래에 대하여 책임을 지지 않아요.',
-            '거래 전에 <b>판매자 신원</b>을 확인해요. 실제 서비스에서는 전화·이메일로 확인하고 개인 판매자와 사업자를 구분해 표시해요.'
+            '<b>판매자 신원 확인</b> — 정식 출시 시에는 법령에 따라 최소한의 판매자 확인과 개인·사업자 구분 표시가 적용돼요(연락처는 다른 이용자에게 비공개).',
+            '<b>거래 완료 후 개인정보는 삭제해 주세요.</b> 택배용으로 채팅방에 보낸 이름·주소·연락처·계좌번호는 수령이 끝나면 서로 지워 주시고, 꼭 필요한 경우에만 공유해 주세요.',
+            '<b>게시글이 삭제돼도 거래 채팅방은 유지돼요.</b> 수령 후 궁금한 점은 채팅 목록에서 다시 물어보세요.'
           ]) +
         '</section>' +
 
@@ -16665,16 +17185,11 @@ var STAGE_PAL = {
     var open = '<div class="mscir" aria-hidden="true"><svg viewBox="0 0 120 120" focusable="false"><circle cx="60" cy="60" r="56" fill="var(--ms-c1)"/>';
     var tail = '</svg></div>';
     if (i === 0){
-      /* 1/8 흔한식물 — 화분 + 흔식이 새싹 */
+      /* 1/8 흔한식물 — 공식 흔식이(아기 상추) 캐릭터 (work/lettuce/frompage2.svg) */
       return open +
-        '<path d="M43 79h34l-4.5 21.5a4 4 0 0 1-4 3.2H51.5a4 4 0 0 1-4-3.2Z" fill="#C97B4A"/>' +
-        '<rect x="39" y="70" width="42" height="10" rx="5" fill="#B96A3D"/>' +
-        '<path d="M60 70V50" stroke="var(--ms-art)" stroke-width="4.5" stroke-linecap="round"/>' +
-        '<path d="M60 55C52 55 44 49 43 38c11 .2 17 6 17 17Z" fill="var(--ms-art-fill)"/>' +
-        '<path d="M60 55c8 0 16-6 17-17-11 .2-17 6-17 17Z" fill="var(--ms-art)"/>' +
-        '<circle cx="53.5" cy="86.5" r="2.3" fill="#3A2416"/><circle cx="66.5" cy="86.5" r="2.3" fill="#3A2416"/>' +
-        '<path d="M55 92q5 4.2 10 0" fill="none" stroke="#3A2416" stroke-width="2.2" stroke-linecap="round"/>' +
-        '<ellipse cx="48.5" cy="90.5" rx="3" ry="1.8" fill="#F3A79A" opacity=".85"/><ellipse cx="71.5" cy="90.5" rx="3" ry="1.8" fill="#F3A79A" opacity=".85"/>' +
+        '<g transform="translate(-6.9 -19.3) scale(4.3)">' +
+        '<g transform="translate(14.9 14.2) rotate(-64)"><path class="lg3" d="M3.27 -4.40 L3.20 -4.15 L3.09 -3.91 L2.96 -3.69 L2.80 -3.49 L2.65 -3.30 L2.50 -3.13 L2.37 -2.95 L2.26 -2.76 L2.17 -2.54 L2.11 -2.29 L2.05 -2.00 L1.99 -1.66 L1.91 -1.28 L1.79 -0.88 L1.63 -0.47 L1.40 -0.09 L1.11 0.23 L0.77 0.46 L0.39 0.58 L0.00 0.57 L-0.38 0.43 L-0.73 0.19 L-1.02 -0.13 L-1.27 -0.50 L-1.46 -0.88 L-1.61 -1.24 L-1.74 -1.56 L-1.85 -1.85 L-1.98 -2.09 L-2.11 -2.29 L-2.26 -2.47 L-2.43 -2.64 L-2.60 -2.80 L-2.78 -2.98 L-2.95 -3.18 L-3.10 -3.39 L-3.21 -3.63 L-3.28 -3.88 L-3.30 -4.14 L-3.27 -4.40 L-3.20 -4.65 L-3.09 -4.89 L-2.96 -5.11 L-2.80 -5.31 L-2.65 -5.50 L-2.50 -5.67 L-2.37 -5.85 L-2.26 -6.04 L-2.17 -6.26 L-2.11 -6.51 L-2.05 -6.80 L-1.99 -7.14 L-1.91 -7.52 L-1.79 -7.92 L-1.63 -8.33 L-1.40 -8.71 L-1.11 -9.03 L-0.77 -9.26 L-0.39 -9.38 L-0.00 -9.37 L0.38 -9.23 L0.73 -8.99 L1.02 -8.67 L1.27 -8.30 L1.46 -7.92 L1.61 -7.56 L1.74 -7.24 L1.85 -6.95 L1.98 -6.71 L2.11 -6.51 L2.26 -6.33 L2.43 -6.16 L2.60 -6.00 L2.78 -5.82 L2.95 -5.62 L3.10 -5.41 L3.21 -5.17 L3.28 -4.92 L3.30 -4.66 Z"/></g><g transform="translate(17.1 14.0) rotate(58)"><path class="lg4" d="M2.99 -4.60 L2.85 -4.38 L2.73 -4.17 L2.62 -3.97 L2.54 -3.77 L2.49 -3.57 L2.47 -3.34 L2.48 -3.08 L2.50 -2.79 L2.52 -2.45 L2.52 -2.08 L2.50 -1.68 L2.42 -1.26 L2.29 -0.86 L2.10 -0.49 L1.83 -0.17 L1.51 0.06 L1.15 0.20 L0.76 0.22 L0.37 0.15 L0.00 -0.02 L-0.34 -0.25 L-0.65 -0.51 L-0.92 -0.78 L-1.16 -1.04 L-1.38 -1.26 L-1.60 -1.45 L-1.83 -1.62 L-2.06 -1.77 L-2.29 -1.92 L-2.52 -2.08 L-2.74 -2.26 L-2.94 -2.46 L-3.11 -2.70 L-3.23 -2.95 L-3.30 -3.23 L-3.32 -3.52 L-3.29 -3.81 L-3.22 -4.09 L-3.11 -4.35 L-2.99 -4.60 L-2.85 -4.82 L-2.73 -5.03 L-2.62 -5.23 L-2.54 -5.43 L-2.49 -5.63 L-2.47 -5.86 L-2.48 -6.12 L-2.50 -6.41 L-2.52 -6.75 L-2.52 -7.12 L-2.50 -7.52 L-2.42 -7.94 L-2.29 -8.34 L-2.10 -8.71 L-1.83 -9.03 L-1.51 -9.26 L-1.15 -9.40 L-0.76 -9.42 L-0.37 -9.35 L-0.00 -9.18 L0.34 -8.95 L0.65 -8.69 L0.92 -8.42 L1.16 -8.16 L1.38 -7.94 L1.60 -7.75 L1.83 -7.58 L2.06 -7.43 L2.29 -7.28 L2.52 -7.12 L2.74 -6.94 L2.94 -6.74 L3.11 -6.50 L3.23 -6.25 L3.30 -5.97 L3.32 -5.68 L3.29 -5.39 L3.22 -5.11 L3.11 -4.85 Z"/></g><path class="lg1" d="M23.50 17.00 L23.28 17.57 L22.91 18.09 L22.59 18.58 L22.45 19.10 L22.47 19.68 L22.45 20.29 L22.24 20.82 L21.78 21.20 L21.19 21.43 L20.62 21.62 L20.20 21.91 L19.89 22.35 L19.58 22.84 L19.17 23.22 L18.64 23.37 L18.05 23.30 L17.48 23.17 L16.98 23.16 L16.50 23.34 L16.00 23.63 L15.46 23.83 L14.93 23.78 L14.44 23.49 L14.01 23.11 L13.59 22.82 L13.09 22.71 L12.50 22.72 L11.89 22.66 L11.38 22.41 L11.05 21.95 L10.85 21.39 L10.66 20.88 L10.32 20.48 L9.82 20.15 L9.29 19.78 L8.93 19.30 L8.84 18.72 L8.99 18.11 L9.17 17.54 L9.20 17.00 L9.03 16.45 L8.82 15.86 L8.75 15.26 L8.98 14.72 L9.44 14.28 L9.96 13.92 L10.35 13.54 L10.58 13.06 L10.73 12.50 L10.96 11.96 L11.39 11.60 L11.97 11.45 L12.58 11.42 L13.12 11.35 L13.56 11.12 L13.97 10.74 L14.41 10.37 L14.92 10.20 L15.47 10.28 L16.00 10.53 L16.49 10.76 L16.98 10.82 L17.51 10.70 L18.09 10.55 L18.66 10.57 L19.14 10.84 L19.50 11.29 L19.81 11.76 L20.19 12.10 L20.71 12.29 L21.31 12.46 L21.86 12.74 L22.21 13.20 L22.32 13.78 L22.32 14.38 L22.40 14.92 L22.68 15.40 L23.08 15.88 L23.41 16.42 Z"/><path class="lg2" d="M22.22 16.70 L21.99 17.18 L21.82 17.64 L21.76 18.11 L21.77 18.61 L21.74 19.12 L21.56 19.58 L21.20 19.95 L20.72 20.20 L20.23 20.40 L19.82 20.62 L19.49 20.91 L19.22 21.27 L18.92 21.62 L18.53 21.87 L18.08 21.96 L17.60 21.92 L17.13 21.83 L16.71 21.81 L16.31 21.90 L15.90 22.08 L15.46 22.25 L15.01 22.29 L14.59 22.17 L14.20 21.92 L13.85 21.64 L13.49 21.43 L13.07 21.32 L12.58 21.27 L12.07 21.19 L11.62 20.98 L11.29 20.64 L11.08 20.20 L10.93 19.75 L10.73 19.34 L10.42 18.97 L10.03 18.61 L9.65 18.20 L9.43 17.73 L9.41 17.21 L9.58 16.70 L9.81 16.22 L9.98 15.76 L10.04 15.29 L10.03 14.79 L10.06 14.28 L10.24 13.82 L10.60 13.45 L11.08 13.20 L11.57 13.00 L11.98 12.78 L12.31 12.49 L12.58 12.13 L12.88 11.78 L13.27 11.53 L13.72 11.44 L14.20 11.48 L14.67 11.57 L15.09 11.59 L15.49 11.50 L15.90 11.32 L16.34 11.15 L16.79 11.11 L17.21 11.23 L17.60 11.48 L17.95 11.76 L18.31 11.97 L18.73 12.08 L19.22 12.13 L19.73 12.21 L20.18 12.42 L20.51 12.76 L20.72 13.20 L20.87 13.65 L21.07 14.06 L21.38 14.43 L21.77 14.79 L22.15 15.20 L22.37 15.67 L22.39 16.19 Z"/><ellipse class="leye" cx="13.57" cy="16.85" rx="1.01" ry="1.23"/><circle class="lhi" cx="13.25" cy="16.41" r="0.40"/><ellipse class="leye" cx="18.42" cy="16.85" rx="1.01" ry="1.23"/><circle class="lhi" cx="18.10" cy="16.41" r="0.40"/><ellipse class="lblush" cx="11.74" cy="18.63" rx="1.25" ry="0.79"/><ellipse class="lblush" cx="20.26" cy="18.63" rx="1.25" ry="0.79"/><path class="lmouth" d="M15.23 19.08 C15.65 19.95 16.35 19.95 16.77 19.08"/><path class="lpot" d="M10.6 22.4 H21.4 L20.1 28.0 q-.26 1.4-1.75 1.4 h-4.7 q-1.49 0-1.75-1.4 Z"/><rect class="lrim" x="9.7" y="20.1" width="12.6" height="3.0" rx="1.45"/><path class="lline" d="M12.2 25.3 H19.8"/><path class="lrimline" d="M11.4 23.2 H20.6"/>' +
+        '</g>' +
         tail;
     }
     if (i === 1){
@@ -16765,7 +17280,7 @@ var STAGE_PAL = {
     { k:'전국 직거래 · 채팅', t:'동네 넘어서<br>전국 식집사와 거래', s:'마음에 드는 판매자는 단골집사로 저장!' },
     { k:'나만의 식물 장부', t:'팔고 산 기록을<br>깔끔하게 검색', s:'가격은 나만 보이게 비공개로 안전해요.' },
     { k:'배송 온도 체크', t:'보내기 전에<br>두 동네 날씨 확인', s:'냉해·폭염 걱정 없이 발송일 딱 골라요.' },
-    { k:'도감 · 독성 체크', t:'품종 검색부터<br>반려동물 독성까지', s:'고양이·강아지 키우는 집사도 안심해요.' },
+    { k:'같이 만드는 도감', t:'품종 검색부터<br>독성·주의 표시까지', s:'식집사들이 함께 채워 가는 도감!' },
     { k:'내 식물장 · 처방전', t:'물 · 비료 기록하고<br>아픈 잎 바로 질문', s:'날짜별로 관리하고 초록처방전 받으세요.' }
   ];
   function manualSlideInner(i){
@@ -16774,7 +17289,8 @@ var STAGE_PAL = {
       return manualArtSVG(i) +
         '<p class="mskick2">' + d.k + '</p>' +
         '<h3 class="msttl2">' + d.t + '</h3>' +
-        '<p class="mssub2">' + d.s + '</p>';
+        '<p class="mssub2">' + d.s + '</p>' +
+        (i === 2 ? '<p class="msnote">나눈 대화는 아래 [채팅] 탭에 모여요 · 글이 삭제돼도 유지돼요!</p>' : '');
     }
     return manualArtSVG(7) +
       '<span class="mskickpill">준비 끝!</span>' +
@@ -17215,7 +17731,7 @@ var STAGE_PAL = {
       var spid = el.dataset.id;
       if (!pediaById(spid)) return;
       if (act === 'show-pick') closeSheet();
-      state.pediaId = spid; state.pfrom = 'garden'; state.cfilter = 'all'; state.ctag = ''; state.hlId = null; state.pediaTab = 'book'; cphoto = null;
+      state.pediaId = spid; state.pfrom = 'pedia'; state.cfilter = 'all'; state.ctag = ''; state.hlId = null; state.pediaTab = 'show'; cphoto = null;
       state.screen = 'pdetail';
       render();
       if (act === 'show-pick'){
@@ -17356,6 +17872,22 @@ var STAGE_PAL = {
     if (act === 'my-go'){
       var mg = el.dataset.g || 'plants';
       closeSheet();
+      if (mg === 'show'){
+        state.screen = 'pedia'; state.pediaTab = 'show'; state.showMine = true; state.rxMine = false;
+        render(); window.scrollTo(0, 0);
+        return;
+      }
+      if (mg === 'rx'){
+        state.screen = 'pedia'; state.pediaTab = 'rx'; state.rxMine = true; state.showMine = false; state.rxTab = 'all';
+        render(); window.scrollTo(0, 0);
+        return;
+      }
+      if (mg === 'chats'){
+        state.chatKind = 'all'; state.chatPeriod = ''; state.chatQuery = '';
+        state.screen = 'chats';
+        render(); window.scrollTo(0, 0);
+        return;
+      }
       state.screen = 'garden';
       state.gtab = mg;
       if (mg === 'sale' && el.dataset.mode) state.saleMode = el.dataset.mode;
@@ -17509,11 +18041,21 @@ var STAGE_PAL = {
     }
     if (act === 'notif-deal'){
       var ndId = el.dataset.id || '';
-      if (!ndId || !postById(ndId)){ toast('약속한 채팅방을 찾지 못했어요'); return; }
+      if (!ndId || !chatMetaPost(ndId)){ toast('약속한 채팅방을 찾지 못했어요'); return; }
       closeSheet();
+      chatMetaEnsure(ndId);
       state.threadId = ndId;
       state.stkTray = false;
       state.screen = 'thread';
+      return render();
+    }
+    if (act === 'notif-rx'){
+      var nrId = el.dataset.id || '';
+      if (!nrId || !rxById(nrId)){ toast('질문을 찾지 못했어요'); return; }
+      closeSheet();
+      state.rxId = nrId;
+      state.rxFrom = 'pedia';
+      state.screen = 'rxdetail';
       return render();
     }
     if (act === 'push-open'){
@@ -17523,7 +18065,14 @@ var STAGE_PAL = {
       refreshBell();
       closeSheet();
       pushCtx = null;
-      if (pc.dealId && postById(pc.dealId)){
+      if (pc.rxId && rxById(pc.rxId)){
+        state.rxId = pc.rxId;
+        state.rxFrom = 'pedia';
+        state.screen = 'rxdetail';
+        return render();
+      }
+      if (pc.dealId && chatMetaPost(pc.dealId)){
+        chatMetaEnsure(pc.dealId);
         state.threadId = pc.dealId;
         state.stkTray = false;
         state.screen = 'thread';
@@ -17615,7 +18164,7 @@ var STAGE_PAL = {
       return render();
     }
     if (act === 'pgen'){
-      state.pgenus = el.dataset.g || '';
+      state.pgenus = '';
       state.pquery = '';
       var pgq = $('#pq');
       if (pgq) pgq.value = '';
@@ -17722,9 +18271,15 @@ var STAGE_PAL = {
       return;
     }
     if (act === 'ptab'){
-      state.pediaTab = el.dataset.tab === 'rx' ? 'rx' : 'book';
+      var ptv = el.dataset.tab === 'rx' ? 'rx' : (el.dataset.tab === 'show' ? 'show' : 'book');
+      state.pediaTab = ptv;
+      state.showMine = false; state.rxMine = false;
+      state.pgenus = '';
+      navRefreshSnap();
       return render();
     }
+    if (act === 'show-all'){ state.showMine = false; navRefreshSnap(); return render(); }
+    if (act === 'rx-all'){ state.rxMine = false; navRefreshSnap(); return render(); }
     if (act === 'rxfilter'){
       state.rxTab = el.dataset.key;
       $$('.pill', $('#rxFilters')).forEach(function(b){
@@ -17736,16 +18291,11 @@ var STAGE_PAL = {
     }
     if (act === 'rxopen'){
       state.rxId = el.dataset.id;
-      state.rxFrom = state.screen === 'garden' ? 'garden' : 'pedia';
+      state.rxFrom = 'pedia';
       state.screen = 'rxdetail';
       return render();
     }
     if (act === 'rxback'){
-      if (state.rxFrom === 'garden'){
-        state.screen = 'garden';
-        state.gtab = 'rx';
-        return render();
-      }
       state.screen = 'pedia';
       state.pediaTab = 'rx';
       return render();
@@ -17875,12 +18425,92 @@ var STAGE_PAL = {
     }
     if (act === 'gtab'){
       var gv = el.dataset.v;
-      if (gv !== 'plants' && gv !== 'sale' && gv !== 'wish' && gv !== 'recent' && gv !== 'show' && gv !== 'rx') return;
+      if (gv !== 'plants' && gv !== 'sale' && gv !== 'wish' && gv !== 'recent') return;
       state.gtab = gv;
       navRefreshSnap();
       renderMyGarden();
       window.scrollTo(0, 0);
       return;
+    }
+    if (act === 'gp-brag'){
+      var bpId = el.dataset.id;
+      if (!plantById(bpId)) return;
+      return navSheet('brag:' + bpId, bragSheetHTML(bpId));
+    }
+    if (act === 'brag-save'){
+      var bpid = el.dataset.id;
+      var bp = plantById(bpid);
+      if (!bp) return;
+      var bta = $('#bragText');
+      var btxt = bta ? String(bta.value || '').trim().slice(0, 160) : '';
+      var prevB = bragOfPlant(bpid);
+      var brec = {
+        id: prevB ? prevB.id : ('bg' + Date.now() + Math.random().toString(36).slice(2, 5)),
+        plantId: bpid, name: bp.name, photo: bp.photo || '',
+        art: bp.art || 'art-2', kind: bp.kind || 'round',
+        text: btxt || '오늘도 잘 자라는 중이에요 🌿',
+        nick: MY_NICK, mine: true, likes: prevB ? (prevB.likes || 0) : 0,
+        at: prevB ? (prevB.at || Date.now()) : Date.now()
+      };
+      if (!LS.set('brag:' + bpid, JSON.stringify(brec))){ toast('저장하지 못했어요 · 기기 저장 공간을 확인해 주세요'); return; }
+      closeSheet();
+      if (state.screen === 'garden') renderMyGarden();
+      toast('✨ 도감 → 식물 자랑에 올렸어요');
+      return;
+    }
+    if (act === 'brag-remove' || act === 'brag-del'){
+      var brId = el.dataset.id;
+      if (!brId) return;
+      LS.remove('brag:' + brId);
+      if (act === 'brag-remove') closeSheet();
+      if (state.screen === 'pedia' && state.pediaTab === 'show') render();
+      else if (state.screen === 'garden') renderMyGarden();
+      toast('자랑을 내렸어요');
+      return;
+    }
+    if (act === 'gq-care'){
+      var gck = el.dataset.k || '';
+      if (!state.gtags) state.gtags = {};
+      if (!gck){ state.gtags.water = false; state.gtags.fert = false; state.gtags.treat = false; state.gtags.repot = false; }
+      else state.gtags[gck] = !state.gtags[gck];
+      return refreshGardenSmart();
+    }
+    if (act === 'gq-size'){
+      if (!state.gtags) state.gtags = {};
+      var gsz = el.dataset.k || '';
+      state.gtags.size = (state.gtags.size === gsz) ? '' : gsz;
+      return refreshGardenSmart();
+    }
+    if (act === 'gq-spot'){
+      if (!state.gtags) state.gtags = {};
+      var gsp = el.dataset.k || '';
+      state.gtags.spot = (state.gtags.spot === gsp) ? '' : gsp;
+      return refreshGardenSmart();
+    }
+    if (act === 'gq-sort'){
+      var gsk = el.dataset.k || 'new';
+      if (gsk !== 'new' && gsk !== 'water' && gsk !== 'name') return;
+      state.gsort = gsk;
+      return refreshGardenSmart();
+    }
+    if (act === 'gq-reset'){
+      state.gquery = ''; state.gtags = {}; state.gsort = 'new';
+      renderMyGarden();
+      return;
+    }
+    if (act === 'chat-kind'){
+      var ck = el.dataset.k || 'all';
+      if (ck !== 'all' && ck !== 'buy' && ck !== 'sell') return;
+      state.chatKind = ck;
+      return refreshChatList();
+    }
+    if (act === 'chat-period'){
+      state.chatPeriod = el.dataset.k || '';
+      return refreshChatList();
+    }
+    if (act === 'chat-reset'){
+      state.chatQuery = ''; state.chatKind = 'all'; state.chatPeriod = '';
+      return renderChats();
     }
     if (act === 'recent-open'){
       state.screen = 'garden';
@@ -18364,7 +18994,8 @@ var STAGE_PAL = {
     }
     if (act === 'deal-go'){
       var goId = el.dataset.id;
-      if (goId && postById(goId)){
+      if (goId && chatMetaPost(goId)){
+        chatMetaEnsure(goId);
         state.threadId = goId;
         state.stkTray = false;
         state.screen = 'thread';
@@ -18396,6 +19027,7 @@ var STAGE_PAL = {
       return;
     }
     if (act === 'thread'){
+      chatMetaEnsure(el.dataset.id);
       state.threadId = el.dataset.id;
       state.stkTray = false;
       state.screen = 'thread';
@@ -18412,7 +19044,14 @@ var STAGE_PAL = {
       }
       var sbtn = $('.stkbtn');
       if (sbtn) sbtn.setAttribute('aria-expanded', state.stkTray ? 'true' : 'false');
-      if (state.stkTray) scrollBottom(false);
+      var sugBox = $('#chatSuggest');
+      if (state.stkTray){
+        if (sugBox){ sugBox.hidden = true; sugBox.innerHTML = ''; }
+        scrollBottom(false);
+      } else {
+        var mi = $('#msg');
+        chatSuggestRender(mi ? mi.value : '');
+      }
       return;
     }
     if (act === 'stk'){
@@ -18660,26 +19299,27 @@ var STAGE_PAL = {
       return submitPost();
     }
     if (act === 'delpost'){
-      if (el.dataset.armed !== '1'){
-        el.dataset.armed = '1';
-        setSblab(el, '삭제할까요?');
-        setTimeout(function(){
-          if (el && el.dataset){ el.dataset.armed = '0'; setSblab(el, '삭제'); }
-        }, 2600);
-        return;
-      }
-      var pid = el.dataset.id;
-      posts = posts.filter(function(p){ return p.id !== pid; });
-      LS.remove('post:' + pid);
-      LS.remove('poststatus:' + pid);
-      LS.remove('soldat:' + pid);
-      LS.remove('bump:' + pid);
+      var dpId = el.dataset.id;
+      var dpP = postById(dpId);
+      if (!dpP || !isMyPost(dpP)) return;
+      return navSheet('delpost:' + dpId, delPostSheetHTML(dpP));
+    }
+    if (act === 'delpost-go'){
+      var dpid = el.dataset.id || '';
+      var dp0 = postById(dpid);
+      if (!dp0 || !isMyPost(dp0)) return;
+      closeSheet();
+      posts = posts.filter(function(p){ return p.id !== dpid; });
+      LS.remove('post:' + dpid);
+      LS.remove('poststatus:' + dpid);
+      LS.remove('soldat:' + dpid);
+      LS.remove('bump:' + dpid);
       /* 시연용 기본 글도 지우면 다시 나타나지 않도록 표시해 둔다 */
-      LS.set('postdel:' + pid, '1');
+      LS.set('postdel:' + dpid, '1');
       state.screen = 'feed';
       navDropScreen();
       render();
-      toast('글을 삭제했어요');
+      toast('글을 삭제했어요 · 거래 채팅방은 그대로 남아요');
       return;
     }
   });
@@ -18746,6 +19386,17 @@ var STAGE_PAL = {
       }
       var plist = $('#pList');
       if (plist) plist.innerHTML = pediaListTopHTML() + pediaListHTML();
+    }
+    if (e.target && e.target.id === 'chatQ'){
+      state.chatQuery = e.target.value;
+      var cl = $('#chatList');
+      if (cl && state.screen === 'chats') cl.innerHTML = chatListAreaHTML().rows;
+      return;
+    }
+    if (e.target && e.target.id === 'gq'){
+      state.gquery = e.target.value;
+      refreshGardenSmart();
+      return;
     }
     if (e.target && e.target.id === 'ctext'){
       var cbtn = $('#csubmit');
