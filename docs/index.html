@@ -3165,63 +3165,39 @@
   .gcard .glog .i{ width:14px; height:14px; }
   .gcard .glog b{ font-size:15px; }
 
-  /* 흔식이 사용 설명서 — 큰 글씨 네이티브 HTML 8장 (b4: 360×620 잘림 0 · 황금 비율 3:5 · 오른쪽 끝 새싹 장식) */
+  /* 흔식이 사용 설명서 — b5: 오동통 초록 동그라미 미니 SVG + 큰 글씨 8장 (360×620 잘림 0 · 긴 화면 꽉 차게) */
   .manhead{ min-height:50px; padding:calc(env(safe-area-inset-top) + 4px) 8px 2px 16px; }
   .manfoot{ padding:6px 12px calc(8px + env(safe-area-inset-bottom)); }
   .manbtn{ height:44px; }
   .manstage{ padding:2px 8px; }
-  .manslide{ position:relative; z-index:1; width:100%; max-width:calc((100vh - 116px) * 0.6); aspect-ratio:3/5; max-height:100%; display:flex; flex-direction:column; justify-content:flex-start; gap:8px; padding:18px 18px 10px; border-radius:22px; overflow-x:hidden; overflow-y:auto; scrollbar-width:none; box-shadow:0 10px 30px rgba(0,0,0,.45);
-    --ms-bg1:#F6FBF3; --ms-bg2:#E4F1E1; --ms-fg:#12301F; --ms-fg2:#2A4835; --ms-accent:#176B44; --ms-soft:#DCEFD9; --ms-line:#C4DCC4; --ms-chip:#FFFFFF;
+  .manslide{ position:relative; z-index:1; width:100%; max-width:calc((100vh - 116px) * 0.6); aspect-ratio:3/5; max-height:100%; display:flex; flex-direction:column; padding:14px 16px 8px; border-radius:22px; overflow-x:hidden; overflow-y:auto; scrollbar-width:none; box-shadow:0 10px 30px rgba(0,0,0,.45);
+    --ms-bg1:#F7FCF4; --ms-bg2:#E6F2E3; --ms-fg:#12301F; --ms-fg2:#2E4C39; --ms-accent:#176B44; --ms-soft:#DCEFD9; --ms-line:#C4DCC4; --ms-chip:#FFFFFF;
+    --ms-c1:#DCEDD8; --ms-art:#1F7A4A; --ms-art-fill:#49A863; --ms-art-soft:#A9DDB4; --ms-pop:#DD4F38; --ms-sun:#E39A1A; --ms-drop:#2E7BC6;
     background:linear-gradient(160deg, var(--ms-bg1) 0%, var(--ms-bg2) 100%); color:var(--ms-fg); }
   .manslide::-webkit-scrollbar{ display:none; }
   @supports (height: 100dvh){ .manslide{ max-width:calc((100dvh - 116px) * 0.6); } }
   @media (prefers-color-scheme: dark){
-    .manslide{ --ms-bg1:#1B3024; --ms-bg2:#12231A; --ms-fg:#EDF8F0; --ms-fg2:#C6DECE; --ms-accent:#8FE0B0; --ms-soft:#22382B; --ms-line:#34513F; --ms-chip:#1E3327; }
+    .manslide{ --ms-bg1:#1B3024; --ms-bg2:#12231A; --ms-fg:#EDF8F0; --ms-fg2:#C6DECE; --ms-accent:#8FE0B0; --ms-soft:#22382B; --ms-line:#34513F; --ms-chip:#1E3327;
+      --ms-c1:#22382B; --ms-art:#8FE0B0; --ms-art-fill:#5FBF84; --ms-art-soft:#3E6B51; --ms-pop:#FF927E; --ms-sun:#F6C35C; --ms-drop:#7FC0FF; }
   }
-  .mskick{ font-size:14px; font-weight:800; line-height:1.25; letter-spacing:-.1px; color:var(--ms-accent); word-break:keep-all; }
-  .msttl{ font-family:'Jua','Pretendard',sans-serif; font-size:clamp(23px, 6.6vw, 30px); line-height:1.2; letter-spacing:-.5px; color:var(--ms-fg); word-break:keep-all; margin:0 0 2px; }
-  .msbig{ display:inline-flex; align-items:center; gap:5px; align-self:flex-start; padding:5px 11px 6px; border-radius:11px; background:var(--ms-soft); color:var(--ms-accent); font-size:clamp(15px, 4.3vw, 18px); font-weight:800; line-height:1.25; letter-spacing:-.3px; word-break:keep-all; }
-  .mslist{ display:flex; flex-direction:column; gap:5px; margin:0; padding:0; list-style:none; }
-  .mslist li{ display:flex; align-items:flex-start; gap:7px; font-size:clamp(14.5px, 4.2vw, 17px); line-height:1.32; font-weight:600; color:var(--ms-fg2); letter-spacing:-.25px; word-break:keep-all; overflow-wrap:break-word; }
-  .mslist li .msdot{ flex:0 0 7px; width:7px; height:7px; margin-top:6px; border-radius:50%; background:var(--ms-accent); }
-  .mslist li b{ font-weight:800; color:var(--ms-fg); }
-  .msart{ display:flex; align-items:center; justify-content:center; }
-  .msart svg{ width:100%; height:100%; display:block; }
-  .msart.big{ flex:0 0 80px; width:80px; height:80px; margin:0 auto; }
-  .msart.mid{ width:min(36%, 104px); aspect-ratio:1/1; margin:2px auto 0; }
-  .msbubble{ display:inline-flex; align-items:center; justify-content:center; align-self:center; height:32px; padding:6px 16px; line-height:1; margin:2px auto 8px; border-radius:999px; background:var(--ms-chip); border:1.5px solid var(--ms-line); font-size:clamp(15px, 4.3vw, 17px); font-weight:800; color:var(--ms-fg); letter-spacing:-.25px; text-align:center; word-break:keep-all; white-space:nowrap; }
-  .mssub{ font-size:clamp(14.5px, 4.2vw, 17px); line-height:1.42; font-weight:600; color:var(--ms-fg2); letter-spacing:-.25px; word-break:keep-all; overflow-wrap:break-word; }
-  .mstags{ display:flex; flex-wrap:wrap; gap:5px; }
-  .mstags span{ display:inline-flex; align-items:center; height:30px; padding:0 10px; border-radius:10px; background:var(--ms-chip); border:1.5px solid var(--ms-line); font-size:14px; font-weight:800; color:var(--ms-accent); letter-spacing:-.2px; white-space:nowrap; }
-  .msrows{ display:flex; flex-direction:column; gap:5px; }
-  .msrow{ display:flex; align-items:center; justify-content:space-between; gap:8px; padding:8px 10px; border-radius:11px; background:var(--ms-chip); border:1px solid var(--ms-line); font-size:14.5px; font-weight:700; color:var(--ms-fg); letter-spacing:-.2px; word-break:keep-all; }
-  .msrow b{ font-weight:800; color:var(--ms-accent); white-space:nowrap; }
-  .msweather{ display:flex; align-items:center; justify-content:center; gap:7px; }
-  .mscity{ flex:1 1 0; padding:8px 6px; border-radius:12px; background:var(--ms-chip); border:1px solid var(--ms-line); text-align:center; }
-  .mscity span{ display:block; font-size:13px; font-weight:700; color:var(--ms-fg2); letter-spacing:-.2px; }
-  .mscity b{ display:block; margin-top:1px; font-size:19px; font-weight:800; color:var(--ms-accent); letter-spacing:-.3px; }
-  .msbig_num{ font-family:'Jua','Pretendard',sans-serif; font-size:clamp(42px, 13vw, 62px); line-height:1; color:var(--ms-accent); letter-spacing:-1px; }
-  .msbig_unit{ font-size:clamp(15px, 4.3vw, 18px); font-weight:800; color:var(--ms-fg2); }
-  .msext{ font-size:12.5px; line-height:1.3; font-weight:700; color:var(--ms-fg2); letter-spacing:-.2px; text-align:center; word-break:keep-all; }
-  .mscta{ display:flex; flex-direction:column; gap:8px; margin-top:4px; }
+  .msin{ flex:1 1 auto; min-height:0; width:100%; display:flex; flex-direction:column; align-items:center; justify-content:space-evenly; text-align:center; gap:4px; }
+  .mscir{ flex:0 0 auto; width:clamp(112px, 21vh, 184px); max-width:54%; aspect-ratio:1/1; }
+  .mscir svg{ width:100%; height:100%; display:block; }
+  .mskick2{ font-size:clamp(15px, 4.25vw, 18px); font-weight:800; line-height:1.25; letter-spacing:-.2px; color:var(--ms-accent); word-break:keep-all; text-align:center; }
+  .mskickpill{ display:inline-flex; align-items:center; justify-content:center; min-height:36px; padding:5px 18px; border-radius:12px; background:var(--ms-soft); color:var(--ms-accent); font-size:clamp(15.5px, 4.4vw, 18.5px); font-weight:800; line-height:1.2; letter-spacing:-.25px; word-break:keep-all; }
+  .msttl2{ font-family:'Jua','Pretendard',sans-serif; font-size:clamp(24px, 6.9vw, 31px); line-height:1.22; letter-spacing:-.5px; color:var(--ms-fg); word-break:keep-all; text-align:center; margin:0; }
+  .mssub2{ font-size:clamp(14.5px, 4.1vw, 17px); line-height:1.4; font-weight:600; color:var(--ms-fg2); letter-spacing:-.25px; word-break:keep-all; overflow-wrap:break-word; text-align:center; }
+  .mscta2{ display:flex; flex-direction:column; gap:8px; width:100%; max-width:300px; margin-top:2px; }
   .msbtn{ display:flex; align-items:center; justify-content:center; width:100%; min-height:46px; padding:0 14px; border-radius:14px; font-size:clamp(15px, 4.2vw, 17px); font-weight:800; letter-spacing:-.25px; text-align:center; text-decoration:none; word-break:keep-all; }
   .msbtn.primary{ background:var(--ms-accent); color:#FFFFFF; }
   @media (prefers-color-scheme: dark){ .msbtn.primary{ color:#0E2317; } }
   .msbtn.primary:active{ filter:brightness(.95); }
   .msbtn.ghost{ background:var(--ms-chip); border:1.5px solid var(--ms-accent); color:var(--ms-accent); }
   .msbtn.ghost:active{ filter:brightness(.97); }
-  /* 카드 하단 — 은은한 초록 그라데이션 선 + 오른쪽 끝 오동통 새싹 (margin-top:auto 로 위아래 여백 대칭) */
-  .msfoot{ position:relative; flex:0 0 auto; min-height:32px; margin-top:auto; display:flex; align-items:flex-end; justify-content:flex-end; padding-top:4px; }
+  /* 카드 하단 — 은은한 초록 그라데이션 선 + 오른쪽 끝 오동통 새싹 (margin-top:auto 로 맨 아래 고정) */
+  .msfoot{ position:relative; flex:0 0 auto; min-height:32px; margin-top:6px; display:flex; align-items:flex-end; justify-content:flex-end; padding-top:4px; }
   .msfline{ position:absolute; left:0; right:0; bottom:6px; height:2px; border-radius:2px; background:linear-gradient(90deg, var(--ms-line) 0%, var(--ms-accent) 100%); opacity:.75; }
   .mssprout{ position:relative; z-index:1; width:32px; height:32px; display:block; margin-right:1px; }
-  /* 표지(1장)는 라이트·다크 모두 짙은 초록 바탕 */
-  .manslide.ms1{ --ms-bg1:#17462F; --ms-bg2:#0E2C1D; --ms-fg:#F4FBF6; --ms-fg2:#D5EEDD; --ms-accent:#D9F27B; --ms-soft:rgba(255,255,255,.14); --ms-chip:rgba(255,255,255,.12); --ms-line:rgba(255,255,255,.26); background:linear-gradient(160deg, var(--ms-bg1) 0%, var(--ms-bg2) 100%); }
-  .manslide.ms1 .msbig{ color:#EAF7B0; }
-  .manslide.ms1{ padding-top:24px; }
-  .mscoverlog{ display:flex; align-items:center; gap:10px; }
-  .mscoverlog .msart{ width:58px; height:58px; flex:0 0 58px; }
-  .msword{ font-family:'Jua','Pretendard',sans-serif; font-size:clamp(32px, 9.6vw, 42px); line-height:1.02; letter-spacing:-.5px; color:#FFFFFF; }
-  .msrule{ height:1px; background:var(--ms-line); margin:2px 0; }
 
   /* 펼친 1~5위 목록: 긴 품종명도 잘리지 않게 두 줄 허용 */
   .tick .rankline{ align-items:center; padding:10px 12px; }
@@ -3291,6 +3267,78 @@
     :root{ --brand-bg:#1F7C50; }
     .regchip .rx{ color:var(--brand); }
   }
+  /* ---------- 2027-01-02 b5: 설명서 동그라미 미니 SVG · 마이 화면 4묶음 카드 · 장터 ≡ 서랍 ---------- */
+  /* 1) ≡ 좌측 서랍 버튼 — 왼쪽 위 고정, 연초록 둥근 사각 타일 (장터 · 내 식물 공용) */
+  .gmenu{ position:relative; flex:0 0 44px; width:44px; height:44px; margin-left:-8px; display:grid; place-items:center; border-radius:50%; color:var(--brand); }
+  .gmenu::before{ content:''; position:absolute; inset:3px; border-radius:12px; background:var(--brand-soft); }
+  .gmenu .i{ position:relative; z-index:1; width:23px; height:23px; stroke-width:2.2; }
+  .gmenu:active::before{ filter:brightness(.95); }
+  .brandrow .gmenu{ margin-left:-8px; margin-right:2px; }
+  .brandrow .loc{ white-space:nowrap; flex:0 0 auto; }
+  /* 장터 상단 다른 줄은 쿠팡식 슬림 유지 — 좁은 폭에서만 여백을 살짝 줄여 ≡ 와 겹치지 않게 */
+  @media (max-width: 430px){
+    .brandrow .mocktag{ display:none; }
+    .brandrow .brandright{ gap:4px; }
+  }
+  @media (max-width: 380px){
+    .brandrow{ gap:2px; }
+    .brandrow .brand{ gap:4px; }
+    .brandrow .brand .leaf{ width:30px; height:30px; flex-basis:30px; }
+    .brandrow .wordmark{ font-size:18.5px; }
+    .brandrow .brandright{ gap:3px; }
+    .brandrow .brandright .lgpill{ padding:0 7px 0 5px; font-size:13px; gap:3px; }
+    .brandrow .brandright .lgpill .i{ width:14px; height:14px; }
+    .brandrow .brandright .loc{ font-size:12.5px; gap:2px; }
+    .brandrow .brandright .loc .i{ width:13px; height:13px; }
+    .brandrow .gmenu{ margin-left:-10px; margin-right:0; }
+  }
+
+  /* 2) 마이 화면 「내 흔한식물」 — 나의 당근식 4묶음 흰 카드 */
+  .mysheet{ padding-bottom:calc(20px + env(safe-area-inset-bottom)); }
+  .myhead{ align-items:center; gap:4px; }
+  .myhead h2{ font-size:21px; font-weight:800; letter-spacing:-.4px; white-space:nowrap; }
+  .mypill{ flex:0 0 auto; display:inline-flex; align-items:center; gap:5px; height:32px; padding:0 11px; border-radius:999px; background:var(--brand-soft); color:var(--brand); font-size:14px; font-weight:700; letter-spacing:-.2px; white-space:nowrap; }
+  .mypill b{ font-weight:800; }
+  .mypill i{ font-style:normal; opacity:.6; }
+  .myprof{ display:flex; align-items:center; gap:12px; width:100%; margin-top:8px; padding:13px 14px; border:1px solid var(--line); border-radius:18px; background:var(--bg); text-align:left; }
+  .myprof:active{ background:var(--chip); }
+  .myav{ flex:0 0 52px; width:52px; height:52px; border-radius:50%; overflow:hidden; background:var(--brand-soft); color:var(--brand); display:grid; place-items:center; font-size:20px; font-weight:800; }
+  .myav img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .myav .splashleaf{ width:100%; height:100%; }
+  .mywho{ flex:1; min-width:0; display:flex; flex-direction:column; gap:2px; }
+  .mywho b{ font-size:18px; font-weight:800; letter-spacing:-.25px; word-break:keep-all; }
+  .mywho span{ font-size:14px; font-weight:600; color:var(--muted); letter-spacing:-.2px; word-break:keep-all; }
+  .myprofb{ flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; height:38px; padding:0 12px; border-radius:12px; border:1px solid var(--line); background:var(--bg); font-size:14px; font-weight:800; color:var(--fg-2); letter-spacing:-.25px; white-space:nowrap; }
+  .mygrp{ margin-top:12px; border:1px solid var(--line); border-radius:18px; background:var(--bg); overflow:hidden; }
+  .mygrph{ padding:13px 16px 7px; font-size:14.5px; font-weight:800; color:var(--fg-2); letter-spacing:-.2px; word-break:keep-all; }
+  .myrow{ display:flex; align-items:center; gap:10px; width:100%; min-height:56px; padding:10px 14px; text-align:left; }
+  .myrow + .myrow{ border-top:1px solid var(--line); }
+  .myrow:active{ background:var(--chip); }
+  .mydot{ flex:0 0 9px; width:9px; height:9px; border-radius:50%; }
+  .mydot.g1{ background:#25975A; }
+  .mydot.g2{ background:#3D7FE0; }
+  .mydot.g3{ background:#E09B1E; }
+  .mydot.g4{ background:#8A8F8A; }
+  .mylbl{ flex:1 1 auto; min-width:0; font-size:16px; font-weight:700; color:var(--fg); letter-spacing:-.3px; word-break:keep-all; }
+  .mybadge{ flex:0 0 auto; display:inline-flex; align-items:center; height:28px; padding:0 10px; border-radius:999px; background:#DCEFD9; color:#176B44; font-size:13.5px; font-weight:800; letter-spacing:-.2px; white-space:nowrap; }
+  @media (prefers-color-scheme: dark){ .mybadge{ background:#22382B; color:#8FE0B0; } }
+  .myval{ flex:0 0 auto; font-size:14.5px; font-weight:700; color:var(--muted); letter-spacing:-.2px; white-space:nowrap; }
+  .mychev{ flex:0 0 auto; width:16px; height:16px; stroke-width:2.2; color:var(--muted); }
+  .mysheet .acguides{ grid-template-columns:1fr 1fr; margin-top:12px; gap:8px; }
+  .mysheet .acgut{ font-size:14.5px; }
+  .mysheet .lgcap{ margin-top:10px; }
+  /* 내 식물 공개 여부 시트 */
+  .pubopts{ display:flex; flex-direction:column; gap:8px; margin-top:12px; }
+  .pubopt{ display:flex; align-items:center; gap:10px; width:100%; min-height:64px; padding:12px 14px; border:1.5px solid var(--line); border-radius:15px; background:var(--bg); text-align:left; }
+  .pubopt.on{ border-color:var(--brand-bg); background:var(--brand-soft); }
+  .pubopt:active{ filter:brightness(.97); }
+  .pubemo{ flex:0 0 auto; font-size:22px; line-height:1; }
+  .pubtx{ flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:2px; }
+  .pubtx b{ font-size:16px; font-weight:800; letter-spacing:-.25px; color:var(--fg); word-break:keep-all; }
+  .pubtx span{ font-size:13.5px; font-weight:600; color:var(--fg-2); letter-spacing:-.2px; word-break:keep-all; }
+  .pubck{ flex:0 0 26px; width:26px; height:26px; border-radius:50%; border:1.5px solid var(--line); display:grid; place-items:center; font-size:14px; font-weight:800; color:var(--brand); }
+  .pubopt.on .pubck{ border-color:var(--brand-bg); background:var(--brand-bg); color:#FFFFFF; }
+  @media (prefers-color-scheme: dark){ .pubopt.on .pubck{ color:#0E2317; } }
 
   /* ---------- 체험판 상단 안내 바 (공개 미리보기 전용 · 앱 본체와 무관) ---------- */
   .demobar{ width:100%; background:linear-gradient(180deg, #163F2D 0%, #143A2A 100%); color:#EAF2EC; border-bottom:1px solid rgba(228,240,108,.22); position:relative; z-index:10; }
@@ -8172,6 +8220,7 @@
     kwBack = '';
     if (back === 'settings'){ navPop('sheet'); reopenSettings(); return; }
     closeSheet();
+    if (back === 'account') navSheet('account', accountSheetHTML());
   }
   function addKeyword(){
     var ki = $('#kwIn');
@@ -9442,6 +9491,7 @@
     $('#main').innerHTML =
       '<header class="feedhead">' +
         '<div class="brandrow">' +
+          '<button class="gmenu" data-act="gdrawer-open" aria-label="내 흔한식물 메뉴 열기"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>' +
           '<div class="brand">' + LOGO +
             '<span class="wordmark">흔한식물</span><span class="mocktag">시안</span>' +
           '</div>' +
@@ -15319,37 +15369,89 @@ var STAGE_PAL = {
         '<button class="lgskip" data-act="login-skip">둘러보기 (비회원 체험)</button>' +
       '</div>';
   }
+  function myRowHTML(act, dot, label, extra, attrs){
+    return '<button class="myrow" data-act="' + act + '"' + (attrs || '') + '>' +
+      '<span class="mydot ' + dot + '" aria-hidden="true"></span>' +
+      '<span class="mylbl">' + esc(label) + '</span>' +
+      (extra || '') +
+      '<svg class="i mychev" aria-hidden="true"><use href="#i-chev"/></svg>' +
+    '</button>';
+  }
+  function myGroupHTML(title, rows){
+    return '<section class="mygrp">' +
+      '<h3 class="mygrph">' + esc(title) + '</h3>' +
+      rows +
+    '</section>';
+  }
   function accountSheetHTML(){
     var p = loginProvider();
     if (!p) return loginSheetHTML();
     var pr = PROVIDERS[p];
+    var stg = stageOfProgress(myProgress());
+    var nPlants = myPlants().length;
+    var pub = myGardenPublic();
     return '<div class="sheetback" data-act="sheet-close"></div>' +
-      '<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="acTitle">' +
+      '<div class="sheet mysheet" role="dialog" aria-modal="true" aria-labelledby="acTitle">' +
         '<div class="grab"></div>' +
-        '<div class="sheethead"><h2 id="acTitle">내 계정</h2>' +
+        '<div class="sheethead myhead"><h2 id="acTitle">내 흔한식물</h2>' +
+          '<span class="mypill" aria-label="내 비료 알비료 ' + myScore('albi') + '알, 액비 ' + myScore('aekbi') + '방울"><span>알비료 <b>' + myScore('albi') + '</b></span><i>·</i><span>액비 <b>' + myScore('aekbi') + '</b></span></span>' +
           '<button class="iconbtn sheetx" data-act="sheet-close" aria-label="닫기"><svg class="i"><use href="#i-close"/></svg></button></div>' +
-        '<div class="lgacct">' +
-          '<span class="lgav" style="background:' + pr.bg + ';color:' + pr.fg + '">' + pr.mark + '</span>' +
-          '<span class="lgwho"><b>' + esc(pr.label) + josaRo(pr.label) + ' 시작함(시안)</b><span>실제 계정과는 연결되지 않았어요</span></span>' +
-        '</div>' +
-        '<button class="acprof" data-act="profile-edit" aria-label="닉네임·프로필 사진 수정">' +
-          '<span class="acav">' + avatarInner(MY_NICK) + '</span>' +
-          '<span class="acwho"><b>' + esc(MY_NICK) + '</b><span>식집사 닉네임 · 프로필 사진</span></span>' +
-          '<span class="acpen"><svg class="i" aria-hidden="true"><use href="#i-edit"/></svg>수정</span>' +
+        '<button class="myprof" data-act="profile-edit" aria-label="닉네임·프로필 사진 수정">' +
+          '<span class="myav">' + avatarInner(MY_NICK) + '</span>' +
+          '<span class="mywho"><b>' + esc(MY_NICK) + '</b><span>' + esc(stg.name) + ' · 내 식물 ' + nPlants + '</span></span>' +
+          '<span class="myprofb">프로필 수정</span>' +
         '</button>' +
+        myGroupHTML('나의 거래',
+          myRowHTML('my-go', 'g1', '판매 내역', '', ' data-g="sale" data-mode="sell"') +
+          myRowHTML('my-go', 'g1', '구매 내역', '', ' data-g="sale" data-mode="buy"') +
+          myRowHTML('my-go', 'g1', '식물 장부', '<span class="mybadge">비공개</span>', ' data-g="sale" data-mode="net"')
+        ) +
+        myGroupHTML('나의 관심',
+          myRowHTML('my-go', 'g2', '찜한 식물', '', ' data-g="wish" data-w="wish"') +
+          myRowHTML('my-go', 'g2', '단골집사', '', ' data-g="wish" data-w="faves"')
+        ) +
+        myGroupHTML('나의 활동',
+          myRowHTML('my-go', 'g3', '내 식물 자랑', '', ' data-g="show"') +
+          myRowHTML('my-go', 'g3', '초록처방전 질문', '', ' data-g="rx"')
+        ) +
+        myGroupHTML('설정 · 안내',
+          myRowHTML('kw-open', 'g4', '키워드 알림 설정', '', ' data-from="account"') +
+          myRowHTML('pub-open', 'g4', '내 식물 공개 여부', '<span class="myval">' + (pub ? '전체 공개' : '나만 보기') + '</span>', ' data-from="account"') +
+          myRowHTML('manual-open', 'g4', '사용 설명서 8장', '')
+        ) +
         '<div class="acguides">' +
           '<button class="acguide" data-act="guide-open" data-from="account" aria-label="이용 가이드 열기"><span class="acgue" aria-hidden="true">📖</span><span class="acgut">이용 가이드</span><svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></button>' +
-          '<button class="acguide" data-act="manual-open" aria-label="흔식이 사용 설명서 8장 열기"><span class="acgue" aria-hidden="true">📘</span><span class="acgut">흔식이 사용 설명서 8장</span><svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></button>' +
+          '<button class="acguide" data-act="settings-open" data-from="account" aria-label="개인 설정 열기"><span class="acgue" aria-hidden="true">⚙️</span><span class="acgut">개인 설정</span><svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></button>' +
         '</div>' +
-        activityAccountHTML() +
-        '<button class="gdlink" data-act="settings-open" data-from="account" aria-label="개인 설정 · 품종 키워드, 알림음, 프로필, 차단 관리, 이용 가이드">' +
-          '<span class="gdlico" aria-hidden="true"><svg class="i"><use href="#i-gear"/></svg></span>' +
-          '<span class="gdltx"><b>개인 설정</b><span>품종 키워드 · 알림음 · 차단 관리 · 이용 가이드</span></span>' +
-          '<svg class="i"><use href="#i-chev"/></svg>' +
-        '</button>' +
-        '<p class="lgcap">둘러보기(비회원)로 돌아가도 모든 화면을 똑같이 쓸 수 있어요.</p>' +
+        '<p class="lgcap">' + esc(pr.label) + josaRo(pr.label) + ' 시작함(시안) · 실제 계정과 연결되지 않았어요.<br>둘러보기(비회원)로 돌아가도 모든 화면을 똑같이 쓸 수 있어요.</p>' +
         '<button class="lgsignout" data-act="logout">로그아웃</button>' +
       '</div>';
+  }
+  /* 내 식물 공개 여부 — 마이 화면에서 여는 작은 선택 시트 (서랍과 같은 저장값 myplant:public) */
+  var pubFrom = '';
+  function pubSheetHTML(){
+    var pub = myGardenPublic();
+    return '<div class="sheetback" data-act="pub-close"></div>' +
+      '<div class="sheet pubsheet" role="dialog" aria-modal="true" aria-labelledby="pubTitle">' +
+        '<div class="grab"></div>' +
+        '<div class="sheethead"><h2 id="pubTitle">내 식물 공개 여부</h2>' +
+          '<button class="iconbtn sheetx" data-act="pub-close" aria-label="닫기"><svg class="i"><use href="#i-close"/></svg></button></div>' +
+        '<p class="sheetlede">전체 공개로 두면 다른 집사가 내 판매자 프로필에서 키우는 식물과 활동을 볼 수 있어요. 나만 보기로 두면 아무에게도 보이지 않아요.</p>' +
+        '<div class="pubopts">' +
+          '<button class="pubopt' + (pub ? ' on' : '') + '" data-act="gp-pub" data-v="1" aria-pressed="' + (pub ? 'true' : 'false') + '"><span class="pubemo" aria-hidden="true">🌍</span><span class="pubtx"><b>전체 공개</b><span>다른 집사가 내 식물장을 볼 수 있어요</span></span><span class="pubck" aria-hidden="true">' + (pub ? '✓' : '') + '</span></button>' +
+          '<button class="pubopt' + (pub ? '' : ' on') + '" data-act="gp-pub" data-v="0" aria-pressed="' + (pub ? 'false' : 'true') + '"><span class="pubemo" aria-hidden="true">🔒</span><span class="pubtx"><b>나만 보기</b><span>나만 볼 수 있어요</span></span><span class="pubck" aria-hidden="true">' + (pub ? '' : '✓') + '</span></button>' +
+        '</div>' +
+      '</div>';
+  }
+  function openPubSheet(from){
+    pubFrom = from || '';
+    navSheet('pub', pubSheetHTML(), closePubSheet);
+  }
+  function closePubSheet(){
+    var back = pubFrom;
+    pubFrom = '';
+    closeSheet();
+    if (back === 'account') navSheet('account', accountSheetHTML());
   }
 
   /* ---------- 로그인 직후 「흔한식물에서 쓸 별명 정하기」 팝업 ----------
@@ -16558,66 +16660,127 @@ var STAGE_PAL = {
       return '<li><span class="msdot" aria-hidden="true"></span><span>' + t + '</span></li>';
     }).join('') + '</ul>';
   }
-  function manualSlideInner(i){
+  /* 슬라이드마다 오동통 초록 동그라미 미니 SVG 일러스트 (인라인 · 이미지 0 · AI 크레딧 0) */
+  function manualArtSVG(i){
+    var open = '<div class="mscir" aria-hidden="true"><svg viewBox="0 0 120 120" focusable="false"><circle cx="60" cy="60" r="56" fill="var(--ms-c1)"/>';
+    var tail = '</svg></div>';
     if (i === 0){
-      return '<div class="msart mid" aria-hidden="true">' + stageArtSVG(2) + '</div>' +
-        '<p class="mskick">식물만 거래하는 초록 장터</p>' +
-        '<h3 class="msword">흔한식물</h3>' +
-        '<p class="mssub" style="font-size:clamp(19px,5.4vw,24px);font-weight:800;color:var(--ms-fg)">옆 동네만 말고,<br>전국 식집사 다 모여!</p>' +
-        '<div class="msrule"></div>' +
-        '<p class="mssub">처음 온 식집사님께 건네는 8장 안내 — 넘겨서 천천히 봐 주세요.</p>';
+      /* 1/8 흔한식물 — 화분 + 흔식이 새싹 */
+      return open +
+        '<path d="M43 79h34l-4.5 21.5a4 4 0 0 1-4 3.2H51.5a4 4 0 0 1-4-3.2Z" fill="#C97B4A"/>' +
+        '<rect x="39" y="70" width="42" height="10" rx="5" fill="#B96A3D"/>' +
+        '<path d="M60 70V50" stroke="var(--ms-art)" stroke-width="4.5" stroke-linecap="round"/>' +
+        '<path d="M60 55C52 55 44 49 43 38c11 .2 17 6 17 17Z" fill="var(--ms-art-fill)"/>' +
+        '<path d="M60 55c8 0 16-6 17-17-11 .2-17 6-17 17Z" fill="var(--ms-art)"/>' +
+        '<circle cx="53.5" cy="86.5" r="2.3" fill="#3A2416"/><circle cx="66.5" cy="86.5" r="2.3" fill="#3A2416"/>' +
+        '<path d="M55 92q5 4.2 10 0" fill="none" stroke="#3A2416" stroke-width="2.2" stroke-linecap="round"/>' +
+        '<ellipse cx="48.5" cy="90.5" rx="3" ry="1.8" fill="#F3A79A" opacity=".85"/><ellipse cx="71.5" cy="90.5" rx="3" ry="1.8" fill="#F3A79A" opacity=".85"/>' +
+        tail;
     }
     if (i === 1){
-      return '<p class="mskick">흔식이 인사</p>' +
-        '<div class="msart big" aria-hidden="true">' + stageArtSVG(2) + '</div>' +
-        '<p class="msbubble">안녕! 나는 흔식이</p>' +
-        '<h3 class="msttl">식물만 거래하는<br>초록 장터</h3>' +
-        manualList(['누구나 아는 <b>흔한 상추</b>처럼 부담 없이', '이웃 동네부터 <b>전국 식집사</b>까지 한곳에서', '팔고, 사고, 물어보고 — 식물 이야기만 가득']);
+      /* 2/8 안녕! 나는 흔식이 — 손 흔드는 흔식이 */
+      return open +
+        '<path d="M58 47C49 47 41 40 40 27c12 .3 18 7 18 20Z" fill="var(--ms-art)"/>' +
+        '<path d="M58 47c9 0 17-7 18-20-12 .3-18 7-18 20Z" fill="var(--ms-art-fill)"/>' +
+        '<circle cx="57" cy="71" r="24" fill="var(--ms-art-fill)"/>' +
+        '<circle cx="48" cy="68" r="6.2" fill="#FFFFFF"/><circle cx="66" cy="68" r="6.2" fill="#FFFFFF"/>' +
+        '<circle cx="49.4" cy="69.2" r="3.1" fill="#1E3327"/><circle cx="64.6" cy="69.2" r="3.1" fill="#1E3327"/>' +
+        '<path d="M52 79.5q5 5 10 0" fill="none" stroke="#1E3327" stroke-width="2.6" stroke-linecap="round"/>' +
+        '<ellipse cx="42.5" cy="76.5" rx="3.2" ry="2" fill="#F3A79A" opacity=".9"/><ellipse cx="71.5" cy="76.5" rx="3.2" ry="2" fill="#F3A79A" opacity=".9"/>' +
+        '<path d="M79 73q8-2 11-8" fill="none" stroke="var(--ms-art)" stroke-width="4.5" stroke-linecap="round"/>' +
+        '<circle cx="93" cy="62" r="6.5" fill="var(--ms-art)"/>' +
+        tail;
     }
     if (i === 2){
-      return '<p class="mskick">전국 채팅 · 거래</p>' +
-        '<h3 class="msttl">지역 상관없이<br>전국 채팅·거래</h3>' +
-        '<div class="mstags" aria-hidden="true"><span>#에피스시아</span><span>#알로카시아</span><span>#무늬식물</span></div>' +
-        manualList(['내 동네가 아니어도 <b>채팅으로 바로 질문</b>', '<b>#해시태그</b>를 누르면 그 태그로 바로 검색', '실물 사진과 촬영일을 확인하고 거래해요']);
+      /* 3/8 전국 직거래 · 채팅 — 말풍선 + 핀 */
+      return open +
+        '<path d="M34 30h52a11 11 0 0 1 11 11v26a11 11 0 0 1-11 11H68l-15 13V78H34a11 11 0 0 1-11-11V41a11 11 0 0 1 11-11Z" fill="none" stroke="var(--ms-art)" stroke-width="5.5" stroke-linejoin="round"/>' +
+        '<path d="M60 42c-8.5 0-15 6.4-15 14.6C45 67 60 79 60 79s15-12 15-22.4C75 48.4 68.5 42 60 42Z" fill="var(--ms-art)"/>' +
+        '<circle cx="60" cy="56.5" r="5.4" fill="var(--ms-c1)"/>' +
+        tail;
     }
     if (i === 3){
-      return '<p class="mskick">식물 장부</p>' +
-        '<h3 class="msttl">팔고 산 식물<br>기록·검색</h3>' +
-        '<span class="msbig">가격 비공개 · 나만 보는 장부</span>' +
-        '<div class="msrows" aria-hidden="true">' +
-          '<div class="msrow"><span>🪴 에피스시아 블루닐</span><b>30,000원</b></div>' +
-          '<div class="msrow"><span>🌿 알로카시아 찬트리에</span><b>가격 비공개</b></div>' +
-        '</div>' +
-        manualList(['내 <b>판매글·구매 기록</b>을 한곳에 모아요', '거래완료 후 <b>가격 비공개</b>로 가릴 수 있어요', '기간·품종으로 찾아보고 <b>수익</b>도 정리해요']);
+      /* 4/8 나만의 식물 장부 — 장부 + 자물쇠 */
+      return open +
+        '<rect x="27" y="24" width="48" height="62" rx="9" fill="none" stroke="var(--ms-art)" stroke-width="5.5"/>' +
+        '<path d="M38 40h26M38 52h26M38 64h12" stroke="var(--ms-art)" stroke-width="4.5" stroke-linecap="round"/>' +
+        '<rect x="58" y="62" width="34" height="26" rx="7" fill="var(--ms-art)"/>' +
+        '<path d="M66 62v-8a9 9 0 0 1 18 0v8" fill="none" stroke="var(--ms-art)" stroke-width="5.5" stroke-linecap="round"/>' +
+        '<circle cx="75" cy="74" r="3.4" fill="var(--ms-c1)"/>' +
+        tail;
     }
     if (i === 4){
-      return '<p class="mskick">배송 온도 체크</p>' +
-        '<h3 class="msttl">두 동네 날씨<br>한눈에 비교</h3>' +
-        '<div class="msweather" aria-hidden="true">' +
-          '<div class="mscity"><span>보내는 곳</span><b>-3℃</b></div>' +
-          '<div class="mscity"><span>받는 곳</span><b>6℃</b></div>' +
-        '</div>' +
-        '<span class="msbig">택배 발송일 추천</span>' +
-        manualList(['보내는 곳·받는 곳의 <b>7일 기온</b>을 나란히', '10℃ 이하면 <b>냉해 주의</b> 안내', '식물이 가장 편한 <b>발송일</b>을 골라 드려요']);
+      /* 5/8 배송 온도 체크 — 택배차 + 트럭 위로 띄운 온도계 (겹침 0) */
+      return open +
+        '<rect x="26" y="64" width="40" height="22" rx="5" fill="var(--ms-art-fill)"/>' +
+        '<path d="M66 68h12l11 10v8h-23Z" fill="var(--ms-art-fill)"/>' +
+        '<circle cx="38" cy="89" r="7" fill="var(--ms-art)"/><circle cx="38" cy="89" r="2.6" fill="var(--ms-c1)"/>' +
+        '<circle cx="78" cy="89" r="7" fill="var(--ms-art)"/><circle cx="78" cy="89" r="2.6" fill="var(--ms-c1)"/>' +
+        '<rect x="79" y="15" width="10" height="24" rx="5" fill="var(--ms-pop)"/>' +
+        '<circle cx="84" cy="44" r="8" fill="var(--ms-pop)"/>' +
+        '<rect x="82" y="22" width="4" height="18" rx="2" fill="#FFFFFF" opacity=".85"/>' +
+        tail;
     }
     if (i === 5){
-      return '<p class="mskick">품종 도감</p>' +
-        '<h3 class="msttl">궁금한 식물<br>도감</h3>' +
-        '<div><span class="msbig_num">206</span> <span class="msbig_unit">품종</span></div>' +
-        '<span class="msbig">반려동물 독성 체크</span>' +
-        manualList(['사진·학명·물주기·적정 온도를 한눈에', '반려동물·아이에게 <b>주의할 품종</b>을 미리 확인', '도감 사진은 집사들이 직접 찍은 <b>실물</b>만']);
+      /* 6/8 도감 · 독성 체크 — 돋보기 + 잎 + 발자국 */
+      return open +
+        '<circle cx="52" cy="54" r="24" fill="none" stroke="var(--ms-art)" stroke-width="6"/>' +
+        '<path d="M70 72l18 18" stroke="var(--ms-art)" stroke-width="8" stroke-linecap="round"/>' +
+        '<path d="M52 42c9 5 13 13 11 23-10-2-17-8-19-18 2-2 5-4 8-5Z" fill="var(--ms-art-fill)"/>' +
+        '<path d="M46 56c4-3 7-8 8-14" stroke="#FFFFFF" stroke-width="2.2" opacity=".7" fill="none" stroke-linecap="round"/>' +
+        '<ellipse cx="85" cy="31" rx="7" ry="5.6" fill="var(--ms-pop)"/>' +
+        '<circle cx="77" cy="20" r="3.2" fill="var(--ms-pop)"/><circle cx="85" cy="16" r="3.4" fill="var(--ms-pop)"/><circle cx="93" cy="20" r="3.2" fill="var(--ms-pop)"/>' +
+        tail;
     }
     if (i === 6){
-      return '<p class="mskick">내 식물장 · 초록처방전</p>' +
-        '<h3 class="msttl">내 식물장 ·<br>초록처방전</h3>' +
-        '<span class="msbig">나의 활동 9종</span>' +
-        manualList(['<b>물줌·비료·분갈이·방제</b> 기록과 D+일수', '아픈 식물은 <b>초록처방전</b>에 물어보고 처방받아요', '활동을 하나씩 열며 <b>집사 프로필</b>이 쌓여요']);
+      /* 7/8 내 식물장 · 처방전 — 물뿌리개 + 청진기 하트 */
+      return open +
+        '<path d="M38 56h34a6 6 0 0 1 6 6v16a6 6 0 0 1-6 6H44a6 6 0 0 1-6-6Z" fill="var(--ms-art-fill)"/>' +
+        '<path d="M38 68L21 58" stroke="var(--ms-art)" stroke-width="6" stroke-linecap="round"/>' +
+        '<circle cx="18" cy="56.5" r="5" fill="var(--ms-art)"/>' +
+        '<path d="M78 62h4a9 9 0 0 1 0 18h-4" fill="none" stroke="var(--ms-art)" stroke-width="5.5" stroke-linecap="round"/>' +
+        '<path d="M48 56a9 7 0 0 1 14 0" fill="none" stroke="var(--ms-art)" stroke-width="5" stroke-linecap="round"/>' +
+        '<path d="M14 74c-3 4-4 6-4 8a4 4 0 0 0 8 0c0-2-1-4-4-8Z" fill="var(--ms-drop)"/>' +
+        '<path d="M24 84c-2.4 3-3 5-3 6.4a3.2 3.2 0 0 0 6.4 0c0-1.4-.6-3.4-3.4-6.4Z" fill="var(--ms-drop)"/>' +
+        '<path d="M84 44c-8-5-13-10-13-15a7 7 0 0 1 13-4 7 7 0 0 1 13 4c0 5-5 10-13 15Z" fill="none" stroke="var(--ms-art)" stroke-width="4.5" stroke-linejoin="round"/>' +
+        '<path d="M77 30h4l2-4 3 8 2-4h4" stroke="var(--ms-art)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>' +
+        tail;
     }
-    return '<p class="mskick">이제 시작해 볼까요?</p>' +
-      '<h3 class="msttl">지금 바로<br>둘러보세요</h3>' +
-      '<p class="mssub">마음에 드는 식물을 구경하고, 궁금한 건 채팅으로 물어보세요. 출시 소식도 받아 볼 수 있어요.</p>' +
-      '<p class="msext">출시 알림은 외부 구글 설문으로 이동해요 ↗</p>' +
-      '<div class="mscta">' +
+    /* 8/8 준비 끝! — 활짝 핀 새싹 + 반짝이 */
+    return open +
+      '<ellipse cx="60" cy="99" rx="27" ry="5.5" fill="var(--ms-art-soft)"/>' +
+      '<path d="M60 97V56" stroke="var(--ms-art)" stroke-width="5" stroke-linecap="round"/>' +
+      '<path d="M60 82c-9 0-16-5-18-14 10 0 16 5 18 14Z" fill="var(--ms-art-fill)"/>' +
+      '<path d="M60 82c9 0 16-5 18-14-10 0-16 5-18 14Z" fill="var(--ms-art)"/>' +
+      '<path d="M60 58c-8 0-14-6-14-13 8-1 12 3 14 8 2-5 6-9 14-8 0 7-6 13-14 13Z" fill="var(--ms-art)"/>' +
+      '<circle cx="60" cy="43" r="10" fill="var(--ms-sun)"/>' +
+      '<circle cx="57" cy="40" r="3" fill="#FFF3C9" opacity=".85"/>' +
+      '<path d="M34 44l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z" fill="var(--ms-sun)"/>' +
+      '<path d="M88 62l1.6 4 4 1.6-4 1.6-1.6 4-1.6-4-4-1.6 4-1.6Z" fill="var(--ms-art-fill)"/>' +
+      tail;
+  }
+  var MAN_SLIDES = [
+    { k:'흔한식물', t:'식집사들을 위한<br>식물 거래 · 관리 앱', s:'초록 친구 만나고 기록까지 한 번에!' },
+    { k:'안녕! 나는 흔식이', t:'30초 만에 쏙<br>알아볼까요?', s:'어려운 기능 없이 꼭 필요한 것만 담았어요.' },
+    { k:'전국 직거래 · 채팅', t:'동네 넘어서<br>전국 식집사와 거래', s:'마음에 드는 판매자는 단골집사로 저장!' },
+    { k:'나만의 식물 장부', t:'팔고 산 기록을<br>깔끔하게 검색', s:'가격은 나만 보이게 비공개로 안전해요.' },
+    { k:'배송 온도 체크', t:'보내기 전에<br>두 동네 날씨 확인', s:'냉해·폭염 걱정 없이 발송일 딱 골라요.' },
+    { k:'도감 · 독성 체크', t:'품종 검색부터<br>반려동물 독성까지', s:'고양이·강아지 키우는 집사도 안심해요.' },
+    { k:'내 식물장 · 처방전', t:'물 · 비료 기록하고<br>아픈 잎 바로 질문', s:'날짜별로 관리하고 초록처방전 받으세요.' }
+  ];
+  function manualSlideInner(i){
+    if (i >= 0 && i < 7){
+      var d = MAN_SLIDES[i];
+      return manualArtSVG(i) +
+        '<p class="mskick2">' + d.k + '</p>' +
+        '<h3 class="msttl2">' + d.t + '</h3>' +
+        '<p class="mssub2">' + d.s + '</p>';
+    }
+    return manualArtSVG(7) +
+      '<span class="mskickpill">준비 끝!</span>' +
+      '<h3 class="msttl2">지금 바로<br>둘러볼까요?</h3>' +
+      '<p class="mssub2">마음에 드는 식물을 구경하고, 궁금한 건 채팅으로 물어보세요.</p>' +
+      '<div class="mscta2">' +
         '<button class="msbtn primary" data-act="manual-done">지금 바로 둘러보기</button>' +
         '<a class="msbtn ghost" href="' + MANUAL_FORM_URL + '" target="_blank" rel="noopener">출시 알림 설문 열기 ↗</a>' +
       '</div>';
@@ -16652,7 +16815,7 @@ var STAGE_PAL = {
       '</div>' +
       '<div class="manstage" id="manStage">' +
         '<div class="manback" data-act="manual-close"></div>' +
-        '<div class="manslide ms' + (i + 1) + '" role="group" aria-label="흔식이 사용 설명서 ' + (i + 1) + '장">' + manualSlideInner(i) + manualFootHTML() + '</div>' +
+        '<div class="manslide ms' + (i + 1) + '" role="group" aria-label="흔식이 사용 설명서 ' + (i + 1) + '장">' + '<div class="msin">' + manualSlideInner(i) + '</div>' + manualFootHTML() + '</div>' +
       '</div>' +
       '<div class="manfoot">' +
         '<button class="manbtn prev" id="manPrev" data-act="manual-prev"' + (i <= 0 ? ' disabled' : '') + '>◀ 이전</button>' +
@@ -16734,7 +16897,7 @@ var STAGE_PAL = {
         '<div class="gpopart" aria-hidden="true">' + stageArtSVG(2) + '</div>' +
         '<p class="gpopkicker">흔식이 사용 설명서</p>' +
         '<h2 class="gpopttl" id="gpTitle">흔한식물 처음 오셨나요?</h2>' +
-        '<p class="gpoplede">큰글씨 8장 사용 설명서로 30초 만에 알아보세요!</p>' +
+        '<p class="gpoplede">8장 사용 설명서로 30초 만에 알아보세요!</p>' +
         '<div class="gpopbtns">' +
           '<button class="gpopgo" data-act="guidepop-show">8장 보기</button>' +
           '<button class="gpoplater" data-act="guidepop-close">닫기</button>' +
@@ -17036,13 +17199,13 @@ var STAGE_PAL = {
     if (act === 'gdrawer-settings'){ closeGDrawer(); return openSettings('garden'); }
     if (act === 'gdrawer-guide'){ closeGDrawer(); return openGuide('garden'); }
     if (act === 'gdrawer-manual'){ closeGDrawer(); return openManual(0); }
-    if (act === 'gdrawer-sale'){ closeGDrawer(); state.screen = 'garden'; state.gtab = 'sale'; navRefreshSnap(); renderMyGarden(); window.scrollTo(0, 0); return; }
-    if (act === 'gdrawer-wish'){ closeGDrawer(); state.screen = 'garden'; state.gtab = 'wish'; navRefreshSnap(); renderMyGarden(); window.scrollTo(0, 0); return; }
-    if (act === 'gdrawer-recent'){ closeGDrawer(); state.screen = 'garden'; state.gtab = 'recent'; navRefreshSnap(); renderMyGarden(); window.scrollTo(0, 0); return; }
+    if (act === 'gdrawer-sale'){ closeGDrawer(); state.screen = 'garden'; state.gtab = 'sale'; render(); window.scrollTo(0, 0); return; }
+    if (act === 'gdrawer-wish'){ closeGDrawer(); state.screen = 'garden'; state.gtab = 'wish'; render(); window.scrollTo(0, 0); return; }
+    if (act === 'gdrawer-recent'){ closeGDrawer(); state.screen = 'garden'; state.gtab = 'recent'; render(); window.scrollTo(0, 0); return; }
     if (act === 'gdrawer-activity'){
       closeGDrawer();
       state.screen = 'garden'; state.gtab = 'plants';
-      navRefreshSnap(); renderMyGarden();
+      render();
       var actSec = $('#activitySec');
       if (actSec && actSec.scrollIntoView){ try { actSec.scrollIntoView({ block:'start' }); } catch(e){ window.scrollTo(0, actSec.offsetTop || 0); } }
       return;
@@ -17189,6 +17352,23 @@ var STAGE_PAL = {
     }
     if (act === 'account'){
       return navSheet('account', accountSheetHTML());
+    }
+    if (act === 'my-go'){
+      var mg = el.dataset.g || 'plants';
+      closeSheet();
+      state.screen = 'garden';
+      state.gtab = mg;
+      if (mg === 'sale' && el.dataset.mode) state.saleMode = el.dataset.mode;
+      if (mg === 'wish') state.wtab = (el.dataset.w === 'faves') ? 'faves' : 'wish';
+      render();
+      window.scrollTo(0, 0);
+      return;
+    }
+    if (act === 'pub-open'){
+      return openPubSheet(el.dataset.from || '');
+    }
+    if (act === 'pub-close'){
+      return closePubSheet();
     }
     if (act === 'settings-open'){
       return openSettings(el.dataset.from || '');
@@ -17891,8 +18071,9 @@ var STAGE_PAL = {
     if (act === 'gp-pub'){
       var pubOn = el.dataset.v === '1';
       LS.set('myplant:public', pubOn ? '1' : '0');
-      renderMyGarden();
+      if (state.screen === 'garden') renderMyGarden();
       renderGDrawer();
+      if (document.querySelector('#sheet .pubsheet')){ closePubSheet(); }
       toast(pubOn ? '식물장을 전체 공개로 바꿨어요' : '식물장을 나만 보기로 바꿨어요');
       return;
     }
